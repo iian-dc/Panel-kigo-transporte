@@ -98,7 +98,6 @@ const firebaseConfig={apiKey:"AIzaSyDjxi5qxVVbC7lufDPdBWRUzkiSZ2o9gnE",authDomai
 firebase.initializeApp(firebaseConfig);const db=firebase.database();
 let liveIntervals={}, mapas={}, marcadores={}, estadosIP={}, rutas={}, polylines={};
 let ipsAgrupadas=[], ipSeleccionada=null, conteoGlobal={}, ultimoKeySeleccionado=null;
-let espejados=new Set();
 
 function escapar(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function iconoPin(){ return '<svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>'; }
@@ -219,7 +218,7 @@ function renderCentro(){
       let marker=L.marker([val.lat,val.lng],{draggable:true}).addTo(map);
       mapas[key]=map; marcadores[key]=marker; rutas[key]=[[val.lat,val.lng]];
       polylines[key]=L.polyline(rutas[key],{color:'#22c55e',weight:4,opacity:0.8}).addTo(map);
-      marker.on('dragend', async(e)=>{ let pos=e.target.getLatLng(); if(confirm('¿Actualizar?')){ await db.ref('ubicaciones/'+key).update({lat:pos.lat,lng:pos.lng}); await db.ref('seguimiento_de_ubicaciones/'+key).update({lat:pos.lat,lng:pos.lng}); } });
+      marker.on('dragend', async(e)=>{ let pos=e.target.getLatLng(); if(confirm('¿Actualizar?')){ await db.ref('ubicaciones/'+key).update({lat:pos.lat,lng:pos.lng}); } });
       autoVivoON(val.ip, key);
     }
   },150);
@@ -234,19 +233,8 @@ db.ref('ips_config').on('value',(snap)=>{
   }
 });
 
-// 1. ESPEJO: COPIA TODO DE ubicaciones A seguimiento_de_ubicaciones TAL CUAL
-db.ref('ubicaciones').on('value',(snap)=>{
-  let data=snap.val(); if(!data) return;
-  Object.entries(data).forEach(([key,val])=>{
-    if(!val || !val.ip) return;
-    if(espejados.has(key)) return;
-    espejados.add(key);
-    db.ref('seguimiento_de_ubicaciones/'+key).set(val).catch(()=>{ espejados.delete(key); });
-  });
-});
-
-// 2. VISUAL: TODO LO QUE SE MUESTRA AHORA SALE DE seguimiento_de_ubicaciones
-db.ref('seguimiento_de_ubicaciones').on('value', async(snap)=>{
+// TODO DIRECTO DE ubicaciones - transporte ingreso realta y inmediata base
+db.ref('ubicaciones').on('value', async(snap)=>{
   let data=snap.val();
   let cont=document.getElementById('contenedor');
   if(!data){
@@ -277,10 +265,8 @@ function autoVivoON(ip, key){
   let rutaInfo=document.getElementById('ruta-'+key); if(rutaInfo) rutaInfo.style.display='block';
   if(!rutas[key]) rutas[key]=[];
   let ipKeyLive=ip.replace(/\./g,'_')+'_live';
-  // El vivo tambien se espeja a seguimiento_de_ubicaciones
   db.ref('ubicaciones/'+ipKeyLive).on('value', snap=>{
     let data=snap.val(); if(!data) return;
-    db.ref('seguimiento_de_ubicaciones/'+ipKeyLive).set(data);
     let lat=parseFloat(data.lat); let lng=parseFloat(data.lng);
     if(marcadores[key]) marcadores[key].setLatLng([lat,lng]);
     if(mapas[key]) mapas[key].panTo([lat,lng],{animate:true});
@@ -290,7 +276,7 @@ function autoVivoON(ip, key){
     if(!lastPos || lastPos[0]!=lat || lastPos[1]!=lng){ rutas[key].push([lat,lng]); if(polylines[key]) polylines[key].setLatLngs(rutas[key]); }
   });
   liveIntervals[key]=setInterval(async()=>{
-    let snap=await db.ref('seguimiento_de_ubicaciones').orderByChild('ip').equalTo(ip).once('value');
+    let snap=await db.ref('ubicaciones').orderByChild('ip').equalTo(ip).once('value');
     let vals=snap.val(); if(!vals) return;
     let ultimo=Object.entries(vals).sort((a,b)=>(b[1].timestamp||0)-(a[1].timestamp||0))[0];
     if(!ultimo) return;
@@ -328,7 +314,6 @@ function compartirWS(key,ip){
 async function eliminarIP(key,ip){
   if(!confirm(`¿Eliminar esta ubicacion?\nIP: ${ip}`)) return;
   await db.ref('ubicaciones/'+key).remove();
-  await db.ref('seguimiento_de_ubicaciones/'+key).remove();
 }
 </script>
 </body></html>
