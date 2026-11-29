@@ -114,7 +114,7 @@ function login(){
   if(p === '0831'){
     localStorage.setItem('kigo_admin_login','1');
     localStorage.setItem('kigo_admin_user', u || 'admin');
-    window.location.href = "dashboard.html";
+    window.location.href = "inicio.html";
   } else {
     err.style.display = 'block';
     setTimeout(()=> err.style.display='none', 2000);
