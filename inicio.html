@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- saved from url=(0060)https://kigo-transporte-dolores.web.app/login/dashboard.html -->
-<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<html lang="es"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kigo Dashboard</title>
 <script src="./Kigo Dashboard_files/firebase-app-compat.js.descarga"></script>
@@ -8,16 +8,33 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8fafc;font-family:Inter,system-ui;display:flex;min-height:100vh;}
 .sidebar{width:240px;background:#111;color:#fff;padding:20px 16px;display:flex;flex-direction:column;gap:6px;}
-.sidebar h2{margin:0 0 22px 0;font-size:18px;font-weight:900;font-style:italic;letter-spacing:-0.5px;}
+.sidebar h2{margin:0 0 14px 0;font-size:18px;font-weight:900;font-style:italic;letter-spacing:-0.5px;}
 .sidebar h2 span{color:#FFC100}
+.negocio-box{background:#1f2937;border:1px solid #374151;border-radius:14px;padding:12px;margin-bottom:14px;}
+.negocio-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.negocio-label{font-size:11px;font-weight:800;letter-spacing:.4px;color:#e5e7eb;text-transform:uppercase;}
+.negocio-estado{font-size:11px;font-weight:900;margin-top:8px;}
+.negocio-estado.abierto{color:#4ade80;}
+.negocio-estado.cerrado{color:#f87171;}
+.switch{position:relative;width:48px;height:26px;flex-shrink:0;cursor:pointer;}
+.switch input{opacity:0;width:0;height:0;}
+.slider{position:absolute;top:0;left:0;right:0;bottom:0;background:#4b5563;border-radius:999px;transition:.2s;}
+.slider:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;}
+.switch input:checked + .slider{background:#22c55e;}
+.switch input:checked + .slider:before{transform:translateX(22px);}
 .menu-btn{width:100%;text-align:left;padding:11px 12px;border-radius:10px;border:none;background:transparent;color:#cbd5e1;cursor:pointer;font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px;}
 .menu-btn.active{background:#FFC100;color:#111;font-weight:800;}
 .menu-btn svg{width:18px;height:18px;stroke-width:2;}
 .content{flex:1;padding:18px;}
-.top{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.top{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;}
 .top h1{margin:0;font-size:20px;font-weight:900;}
+.btn-salir{background:#fff;border:1px solid #e5e7eb;color:#111;padding:10px 14px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap;}
+.btn-salir:hover{background:#fef2f2;border-color:#fecaca;color:#dc2626;}
 .seccion{display:none;max-width:1100px;margin:0 auto;background:#fff;border-radius:18px;padding:24px;border:1px solid #eee;min-height:400px;}
 .seccion.active{display:block;}
+.panel-img-wrap{min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;}
+.panel-img{max-width:100%;width:420px;height:auto;border-radius:16px;object-fit:contain;}
+.panel-img-text{font-size:12px;color:#9CA3AF;font-weight:600;}
 .tarifas-label{font-size:11px;font-weight:800;color:#666;letter-spacing:.3px;margin:16px 0 8px 0}
 .tarifas-row{display:flex;gap:12px}
 .tarifas-field{flex:1}
@@ -32,6 +49,17 @@
 
 <div class="sidebar">
   <h2>KIGO <span>TRANSPORTE</span></h2>
+
+  <div class="negocio-box">
+    <div class="negocio-top">
+      <span class="negocio-label">Negocio</span>
+      <label class="switch">
+        <input type="checkbox" id="switchNegocio" checked onchange="toggleNegocio()">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div id="estadoNegocio" class="negocio-estado abierto">● ABIERTO</div>
+  </div>
 
   <button class="menu-btn active" onclick="verUbicaciones(this)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -60,9 +88,20 @@
 </div>
 
 <div class="content">
-  <div class="top"><h1 id="titulo">Ubicaciones en vivo</h1></div>
+  <div class="top">
+    <h1 id="titulo">Ubicaciones en vivo</h1>
+    <button class="btn-salir" onclick="cerrarSesion()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+      Cerrar sesión
+    </button>
+  </div>
 
-  <div id="sec-ubicaciones" class="seccion active"></div>
+  <div id="sec-ubicaciones" class="seccion active">
+    <div class="panel-img-wrap">
+      <img src="kigo-panel.png" alt="Kigo Transporte" class="panel-img" onerror="this.style.display='none';document.getElementById('panelMsg').style.display='block';">
+      <div id="panelMsg" class="panel-img-text" style="display:none;">Sube tu imagen como <b>kigo-panel.png</b> en esta misma carpeta</div>
+    </div>
+  </div>
 
   <div id="sec-tarifas" class="seccion">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
@@ -94,6 +133,38 @@
 const firebaseConfig={apiKey:"AIzaSyDjxi5qxVVbC7lufDPdBWRUzkiSZ2o9gnE",authDomain:"kigo-transporte.firebaseapp.com",databaseURL:"https://kigo-transporte-default-rtdb.firebaseio.com",projectId:"kigo-transporte"};
 firebase.initializeApp(firebaseConfig);
 const db=firebase.database();
+
+// Estado inicial del negocio
+(function(){
+  let abierto = localStorage.getItem('kigo_negocio_abierto');
+  if(abierto === null) abierto = '1';
+  document.getElementById('switchNegocio').checked = (abierto === '1');
+  actualizarEstadoNegocio(abierto === '1');
+})();
+
+function actualizarEstadoNegocio(abierto){
+  let el = document.getElementById('estadoNegocio');
+  if(abierto){
+    el.innerText = '● ABIERTO';
+    el.className = 'negocio-estado abierto';
+  } else {
+    el.innerText = '● CERRADO';
+    el.className = 'negocio-estado cerrado';
+  }
+}
+
+function toggleNegocio(){
+  let abierto = document.getElementById('switchNegocio').checked;
+  localStorage.setItem('kigo_negocio_abierto', abierto ? '1' : '0');
+  actualizarEstadoNegocio(abierto);
+  try{ db.ref('config/negocioAbierto').set(abierto); }catch(e){}
+}
+
+function cerrarSesion(){
+  localStorage.removeItem('kigo_admin_login');
+  localStorage.removeItem('kigo_admin_user');
+  window.location.href = "login.html";
+}
 
 function ver(id, btn){
   document.querySelectorAll('.seccion').forEach(s=>s.classList.remove('active'));
@@ -143,6 +214,5 @@ function guardarTarifas(){
   });
 }
 </script>
-
 
 </body></html>
