@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- saved from url=(0046)https://kigo-transporte-dolores.web.app/login/ -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kigo Admin - Login</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#FFFFFF;font-family:Inter,system-ui,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:16px;}
+  .card{background:#fff;width:100%;max-width:380px;border-radius:24px;padding:28px 24px 24px 24px;box-shadow:0 10px 40px rgba(0,0,0,0.08);border:1px solid #f0f0f0;text-align:center;}
+  .card img.logo{width:150px;margin:0 auto 10px auto;display:block;}
+  .title-admin{font-size:18px;font-weight:900;color:#111;margin:0 0 4px 0;}
+  .subtitle-admin{font-size:12px;color:#6B7280;font-weight:600;margin:0 0 22px 0;}
+  
+  .field{position:relative;margin-top:16px;text-align:left;}
+  .label{font-size:11px;font-weight:800;color:#111;letter-spacing:.3px;margin-bottom:6px;text-transform:uppercase;}
+  .input-wrap{position:relative;display:flex;align-items:center;}
+  .input{width:100%;padding:14px 40px 14px 14px;border:1.5px solid #e5e7eb;border-radius:14px;font-size:14px;font-weight:600;outline:none;background:#f9fafb;transition:.2s;}
+  .input:focus{border-color:#FFB800;background:#fff;box-shadow:0 0 0 4px rgba(255,184,0,0.15);}
+  .btn-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:1px solid #e5e7eb;background:#fff;display:none;align-items:center;justify-content:center;cursor:pointer;}
+  .btn-clear.show{display:flex;}
+
+  .btn-login{width:100%;padding:16px;border:none;border-radius:14px;background:#FFB800;color:#111;font-weight:900;font-size:15px;margin-top:22px;cursor:pointer;box-shadow:0 0 20px rgba(255,184,0,0.45),0 6px 18px rgba(255,184,0,0.30);display:flex;align-items:center;justify-content:center;gap:8px;}
+  .error{display:none;margin-top:14px;background:#fff1f1;border:1px solid #ffdede;color:#E53935;border-radius:10px;padding:10px;text-align:center;font-size:12px;font-weight:700;}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <img src="./Kigo Admin - Login_files/kigo-logo.png" class="logo" alt="Kigo">
+  <div class="title-admin">Panel Administrador</div>
+  <div class="subtitle-admin">Acceso privado para administradores</div>
+
+  <div class="field">
+    <div class="label">Usuario</div>
+    <div class="input-wrap">
+      <input id="user" class="input" placeholder="Ingresa tu usuario para ingresar" oninput="toggleClear('user')">
+      <button id="clear-user" class="btn-clear" onclick="clearInput('user')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="label">Contraseña</div>
+    <div class="input-wrap">
+      <input id="pass" type="password" class="input" placeholder="Ingresa tu contraseña para ingresar" oninput="toggleClear('pass')">
+      <button id="clear-pass" class="btn-clear" onclick="clearInput('pass')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <button class="btn-login" onclick="login()">INGRESAR</button>
+  <div id="error" class="error">Datos incorrectos</div>
+</div>
+
+<script>
+function toggleClear(id){
+  let input = document.getElementById(id);
+  let btn = document.getElementById('clear-'+id);
+  if(input.value.length > 0){
+    btn.classList.add('show');
+  } else {
+    btn.classList.remove('show');
+  }
+}
+
+function clearInput(id){
+  let input = document.getElementById(id);
+  input.value = '';
+  document.getElementById('clear-'+id).classList.remove('show');
+  input.focus();
+}
+
+function login(){
+  let u = document.getElementById('user').value.trim();
+  let p = document.getElementById('pass').value.trim();
+  let err = document.getElementById('error');
+
+  if(p === '0831'){
+    localStorage.setItem('kigo_admin_login','1');
+    localStorage.setItem('kigo_admin_user', u || 'admin');
+    window.location.href = "dashboard.html";
+  } else {
+    err.style.display = 'block';
+    setTimeout(()=> err.style.display='none', 2000);
+  }
+}
+
+document.getElementById('pass').addEventListener('keydown', (e)=>{
+  if(e.key==='Enter') login();
+});
+document.getElementById('user').addEventListener('keydown', (e)=>{
+  if(e.key==='Enter') login();
+});
+</script>
+
+
+</body></html>
