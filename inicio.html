@@ -175,16 +175,16 @@ function ver(id, btn){
   if(id==='tarifas'){ cargarTarifas(); }
 }
 function verUbicaciones(btn){
-  window.location.href = "ubicaciones/index.html";
+  window.location.href = "ubicaciones.html";
 }
 function verPedidos(btn){
-  window.location.href = "pedidos/index.html";
+  window.location.href = "pedidos.html";
 }
 function verConductores(btn){
-  window.location.href = "conductores/index.html";
+  window.location.href = "conductores.html";
 }
 function verConfig(btn){
-  window.location.href = "configuracion/index.html";
+  window.location.href = "configuracion.html";
 }
 function cargarTarifas(){
   db.ref('config').once('value').then(s=>{
