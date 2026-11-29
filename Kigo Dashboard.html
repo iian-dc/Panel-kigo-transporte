@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)https://kigo-transporte-dolores.web.app/login/dashboard.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kigo Dashboard</title>
+<script src="./Kigo Dashboard_files/firebase-app-compat.js.descarga"></script>
+<script src="./Kigo Dashboard_files/firebase-database-compat.js.descarga"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8fafc;font-family:Inter,system-ui;display:flex;min-height:100vh;}
+.sidebar{width:240px;background:#111;color:#fff;padding:20px 16px;display:flex;flex-direction:column;gap:6px;}
+.sidebar h2{margin:0 0 22px 0;font-size:18px;font-weight:900;font-style:italic;letter-spacing:-0.5px;}
+.sidebar h2 span{color:#FFC100}
+.menu-btn{width:100%;text-align:left;padding:11px 12px;border-radius:10px;border:none;background:transparent;color:#cbd5e1;cursor:pointer;font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px;}
+.menu-btn.active{background:#FFC100;color:#111;font-weight:800;}
+.menu-btn svg{width:18px;height:18px;stroke-width:2;}
+.content{flex:1;padding:18px;}
+.top{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.top h1{margin:0;font-size:20px;font-weight:900;}
+.seccion{display:none;max-width:1100px;margin:0 auto;background:#fff;border-radius:18px;padding:24px;border:1px solid #eee;min-height:400px;}
+.seccion.active{display:block;}
+.tarifas-label{font-size:11px;font-weight:800;color:#666;letter-spacing:.3px;margin:16px 0 8px 0}
+.tarifas-row{display:flex;gap:12px}
+.tarifas-field{flex:1}
+.tarifas-field small{font-size:11px;font-weight:700;color:#888}
+.tarifas-input{width:100%;padding:13px 14px;border:1.5px solid #e5e7eb;border-radius:12px;font-weight:900;font-size:15px;outline:none;margin-top:4px}
+.tarifas-input:focus{border-color:#FFC100;background:#FFFBEB}
+.btn-guardar{width:100%;padding:14px;border:none;border-radius:12px;background:#FFC100;color:#111;font-weight:900;font-size:14px;margin-top:20px;cursor:pointer;box-shadow:0 8px 20px rgba(255,193,0,.35)}
+.msg-ok{display:none;margin-top:12px;background:#f0fdf4;border:1px solid #bbf7d0;color:#16a34a;border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:12px}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>KIGO <span>TRANSPORTE</span></h2>
+
+  <button class="menu-btn active" onclick="verUbicaciones(this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+    Ubicaciones en vivo
+  </button>
+
+  <button class="menu-btn" onclick="verPedidos(this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22c-4-2-8-6-8-10a4 4 0 0 1 8 0 4 4 0 0 1 8 0c0 4-4 8-8 10Z"></path><path d="M12 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"></path></svg>
+    Pedidos
+  </button>
+
+  <button class="menu-btn" onclick="ver('tarifas', this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"></path></svg>
+    Tarifas
+  </button>
+
+  <button class="menu-btn" onclick="verConductores(this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    Conductores
+  </button>
+
+  <button class="menu-btn" onclick="verConfig(this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1 .6 1.65 1.65 0 0 0-.6 1H10.6a1.65 1.65 0 0 0-.6-1 1.65 1.65 0 0 0-1-.6 1.65 1.65 0 0 0-1.82-.33l-.06-.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0 .6-1v-2a1.65 1.65 0 0 0-.6-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6c.26-.16.62-.26 1-.26h2c.38 0 .74.1 1 .26a1.65 1.65 0 0 0 1.82.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.16.26.26.62.26 1v2c0 .38-.1.74-.26 1Z"></path></svg>
+    Configuración
+  </button>
+</div>
+
+<div class="content">
+  <div class="top"><h1 id="titulo">Ubicaciones en vivo</h1></div>
+
+  <div id="sec-ubicaciones" class="seccion active"></div>
+
+  <div id="sec-tarifas" class="seccion">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div style="font-weight:900;font-size:16px;color:#111">💰 Tarifas por kilómetros y distancia</div>
+      <div style="background:#FFC100;color:#111;font-size:10px;font-weight:900;padding:5px 10px;border-radius:999px">EN VIVO</div>
+    </div>
+    <div style="font-size:12px;color:#888;margin-bottom:18px">Configura precios base, cada 650m y por kilómetro completo</div>
+    <div class="tarifas-label">PRECIO BASE (hasta 2km)</div>
+    <div class="tarifas-row">
+      <div class="tarifas-field"><small>🏍️ MOTO</small><input id="baseMoto" class="tarifas-input" type="number" value="35"></div>
+      <div class="tarifas-field"><small>🚗 CARRO</small><input id="baseCarro" class="tarifas-input" type="number" value="55"></div>
+    </div>
+    <div class="tarifas-label">PRECIO POR DISTANCIA (cada 650 metros)</div>
+    <div class="tarifas-row">
+      <div class="tarifas-field"><small>🏍️ MOTO / 650m</small><input id="extraMoto" class="tarifas-input" type="number" value="5"></div>
+      <div class="tarifas-field"><small>🚗 CARRO / 650m</small><input id="extraCarro" class="tarifas-input" type="number" value="8"></div>
+    </div>
+    <div class="tarifas-label">PRECIO POR KILÓMETRO COMPLETO</div>
+    <div class="tarifas-row">
+      <div class="tarifas-field"><small>🏍️ MOTO / KM</small><input id="kmMoto" class="tarifas-input" type="number" value="8"></div>
+      <div class="tarifas-field"><small>🚗 CARRO / KM</small><input id="kmCarro" class="tarifas-input" type="number" value="12"></div>
+    </div>
+    <button class="btn-guardar" onclick="guardarTarifas()">💾 Guardar Tarifas</button>
+    <div id="msgTarifas" class="msg-ok">✅ Tarifas guardadas y sincronizadas a la plataforma</div>
+  </div>
+</div>
+
+<script>
+const firebaseConfig={apiKey:"AIzaSyDjxi5qxVVbC7lufDPdBWRUzkiSZ2o9gnE",authDomain:"kigo-transporte.firebaseapp.com",databaseURL:"https://kigo-transporte-default-rtdb.firebaseio.com",projectId:"kigo-transporte"};
+firebase.initializeApp(firebaseConfig);
+const db=firebase.database();
+
+function ver(id, btn){
+  document.querySelectorAll('.seccion').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.menu-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.getElementById('titulo').innerText = btn.innerText.trim();
+  btn.classList.add('active');
+  if(id==='tarifas'){ cargarTarifas(); }
+}
+function verUbicaciones(btn){
+  window.location.href = "ubicaciones/index.html";
+}
+function verPedidos(btn){
+  window.location.href = "pedidos/index.html";
+}
+function verConductores(btn){
+  window.location.href = "conductores/index.html";
+}
+function verConfig(btn){
+  window.location.href = "configuracion/index.html";
+}
+function cargarTarifas(){
+  db.ref('config').once('value').then(s=>{
+    let c=s.val()||{};
+    document.getElementById('baseMoto').value=c.baseMoto||35;
+    document.getElementById('baseCarro').value=c.baseCarro||55;
+    document.getElementById('extraMoto').value=c.extraMoto||5;
+    document.getElementById('extraCarro').value=c.extraCarro||8;
+    document.getElementById('kmMoto').value=c.kmMoto||8;
+    document.getElementById('kmCarro').value=c.kmCarro||12;
+  });
+}
+function guardarTarifas(){
+  db.ref('config').once('value').then(s=>{
+    let cfg=s.val()||{};
+    cfg.baseMoto=parseInt(document.getElementById('baseMoto').value)||35;
+    cfg.baseCarro=parseInt(document.getElementById('baseCarro').value)||55;
+    cfg.extraMoto=parseInt(document.getElementById('extraMoto').value)||5;
+    cfg.extraCarro=parseInt(document.getElementById('extraCarro').value)||8;
+    cfg.kmMoto=parseInt(document.getElementById('kmMoto').value)||8;
+    cfg.kmCarro=parseInt(document.getElementById('kmCarro').value)||12;
+    return db.ref('config').set(cfg);
+  }).then(()=>{
+    let m=document.getElementById('msgTarifas');
+    m.style.display='block';
+    setTimeout(()=>m.style.display='none',3000);
+  });
+}
+</script>
+
+
+</body></html>
