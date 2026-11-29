@@ -3,18 +3,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ubicaciones - Kigo</title>
-<script src="./Ubicaciones - Kigo_files/firebase-app-compat.js.descarga"></script>
-<script src="./Ubicaciones - Kigo_files/firebase-database-compat.js.descarga"></script>
-<link rel="stylesheet" href="./Ubicaciones - Kigo_files/leaflet.css">
-<script src="./Ubicaciones - Kigo_files/leaflet.js.descarga"></script>
+<!-- FIREBASE POR CDN - ASI SI CARGA EN GITHUB -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 body{background:#f3f4f6;font-family:Inter,system-ui;padding:10px;margin:0;}
 .header{display:flex;align-items:center;gap:10px;margin:8px 2px 12px 2px;}
-.btn-back{background:#FFC100;border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;color:#fff;}
+.btn-back{background:#FFC100;border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.15);}
 .btn-back svg{width:16px;height:16px;stroke:#fff;stroke-width:2.5;fill:none;}
 h2{font-size:18px;font-weight:900;margin:0;}
 .debug{background:#111;color:#7CFC00;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-all;margin-bottom:10px;font-family:monospace;}
-.debug b{color:#FFC100;}
 .layout{display:flex;gap:10px;align-items:flex-start;}
 .col-izq{width:260px;flex-shrink:0;background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 6px rgba(0,0,0,0.06);position:sticky;top:10px;max-height:calc(100vh - 80px);overflow:auto;}
 .col-medio{flex:1;min-width:0;}
@@ -78,9 +78,7 @@ h2{font-size:18px;font-weight:900;margin:0;}
   <button class="btn-back" onclick="history.back()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>Volver</button>
   <h2>Ubicaciones</h2>
 </div>
-
 <div id="debugBox" class="debug">Conectando a transporte-ingreso...</div>
-
 <div class="layout">
   <div class="col-izq">
     <div class="col-titulo"><span class="tit-left"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>LISTADO IP</span><span id="totalIps">0</span></div>
@@ -94,6 +92,12 @@ h2{font-size:18px;font-weight:900;margin:0;}
   </div>
 </div>
 <script>
+function debug(msg){ let d=document.getElementById('debugBox'); if(d) d.innerText += "\n" + msg; }
+if(typeof firebase === 'undefined'){
+  debug("ERROR: Firebase NO cargo - revisa internet / CDN");
+} else {
+  debug("Firebase SI cargo por CDN");
+}
 const firebaseConfig = {
   apiKey: "AIzaSyBDc80M3efkvpMCilAIh4rXDxyva8CcgW8",
   authDomain: "transporte-ingreso.firebaseapp.com",
@@ -107,7 +111,6 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);const db=firebase.database();
 let liveIntervals={}, mapas={}, marcadores={}, estadosIP={}, rutas={}, polylines={};
 let ipsAgrupadas=[], ipSeleccionada=null, conteoGlobal={}, ultimoKeySeleccionado=null;
-function debug(msg){ let d=document.getElementById('debugBox'); d.innerText += "\n" + msg; }
 function escapar(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function iconoPin(){ return '<svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>'; }
 function iconoCalendario(){ return '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>'; }
@@ -184,15 +187,12 @@ function renderCentro(){
       <div id="detalle-${key}" class="detalle-extra">
         <b>Fecha:</b> ${escapar(val.fechaHora||val.fecha||'N/A')}<br>
         <b>Tipo:</b> ${escapar(tipoDisp)}<br>
-        <b>Por donde ingreso / Navegador:</b> ${escapar(val.navegador||val.browser||'N/A')}<br>
+        <b>Por donde ingreso:</b> ${escapar(val.navegador||val.browser||'N/A')}<br>
         <b>Dispositivo:</b> ${escapar(val.dispositivo||val.userAgent||val.ua||'N/A')}<br>
-        <b>Plataforma:</b> ${escapar(val.plataforma||'N/A')}<br>
         <b>Bateria:</b> ${escapar(val.bateria||val.battery||'N/A')}<br>
         <b>Wi-Fi / Conexion:</b> ${escapar(val.conexion||val.connection||'N/A')}<br>
-        <b>Precision:</b> ${escapar(val.accuracy||'N/A')}<br>
         <b>Latitud:</b> ${escapar(val.lat||val.latitude)}<br>
         <b>Longitud:</b> ${escapar(val.lng||val.longitude)}<br>
-        <b>Ciudad:</b> <span id="ciudad-detalle-${key}">Detectando...</span><br>
         <b>Datos crudos:</b> ${escapar(JSON.stringify(val).substring(0,500))}
       </div>
       <div id="map-${key}" class="map"></div>
@@ -214,7 +214,6 @@ function renderCentro(){
   let la=val.lat||val.latitude, lo=val.lng||val.longitude;
   obtenerCiudad(la, lo).then(ciudad=>{
     let el=document.getElementById('ciudad-'+key); if(el) el.innerText=ciudad;
-    let el2=document.getElementById('ciudad-detalle-'+key); if(el2) el2.innerText=ciudad;
   });
   setTimeout(()=>{
     if(document.getElementById('map-'+key)){
@@ -223,78 +222,52 @@ function renderCentro(){
       let marker=L.marker([la,lo],{draggable:true}).addTo(map);
       mapas[key]=map; marcadores[key]=marker; rutas[key]=[[la,lo]];
       polylines[key]=L.polyline(rutas[key],{color:'#22c55e',weight:4,opacity:0.8}).addTo(map);
-      marker.on('dragend', async(e)=>{ let pos=e.target.getLatLng(); if(confirm('¿Actualizar?')){ await db.ref('ubicaciones/'+key).update({lat:pos.lat,lng:pos.lng}); } });
       autoVivoON(val.ip, key);
     }
   },150);
 }
 function toggleDetalle(key){ let d=document.getElementById('detalle-'+key); if(!d) return; d.style.display=d.style.display==='block'?'none':'block'; }
 db.ref('ips_config').on('value',(snap)=>{ estadosIP=snap.val()||{}; });
-
-// DIAGNOSTICO + LECTURA FLEXIBLE - BUSCA DONDE ESTA LA INFO
 db.ref('/').on('value',(snap)=>{
   let data=snap.val();
   if(!data){ debug("ROOT VACIO - No hay nada en transporte-ingreso"); return; }
   let keys=Object.keys(data);
-  debug("ROOT KEYS EN transporte-ingreso: " + keys.join(", "));
+  debug("ROOT KEYS: " + keys.join(", "));
   keys.forEach(k=>{
-    let v=data[k];
-    let tipo = Array.isArray(v) ? "array" : typeof v;
-    let cant = (v && typeof v==='object') ? Object.keys(v).length : String(v).substring(0,50);
-    debug(" - " + k + " | tipo: " + tipo + " | cantidad: " + cant);
-    if(v && typeof v==='object'){
-      let primerKey=Object.keys(v)[0];
-      debug("   primer hijo de " + k + ": " + primerKey + " = " + JSON.stringify(v[primerKey]).substring(0,300));
-    }
+    let v=data[k]; let cant=(v && typeof v==='object')?Object.keys(v).length:String(v).substring(0,50);
+    debug(" - " + k + " | cantidad: " + cant);
+    if(v && typeof v==='object'){ let pk=Object.keys(v)[0]; debug("   primer hijo: " + pk + " = " + JSON.stringify(v[pk]).substring(0,300)); }
   });
-  // Intentar todas las carpetas posibles
   let posibles=['ubicaciones','ingresos','registros','clientes','visitas','seguimiento','transporte','ubicacion'];
-  let encontrada=null; let datosEncontrados=null;
-  for(let p of posibles){
-    if(data[p] && typeof data[p]==='object' && Object.keys(data[p]).length>0){ encontrada=p; datosEncontrados=data[p]; break; }
-  }
-  if(!encontrada){
-    // Si la raiz misma parece ser lista de ingresos
-    let primer=Object.values(data)[0];
-    if(primer && primer.ip){ encontrada="(raiz misma)"; datosEncontrados=data; }
-  }
-  if(!encontrada){ debug("NO SE ENCONTRO NINGUNA CARPETA CON DATOS"); ipsAgrupadas=[]; renderIzquierda(); renderStats(); renderCentro(); return; }
-  debug("CARPETA QUE SI TIENE DATOS: " + encontrada);
-  procesarDatos(datosEncontrados, encontrada);
-},(err)=>{ debug("ERROR DE PERMISO / CONEXION: " + err.message); });
-
+  let encontrada=null; let datos=null;
+  for(let p of posibles){ if(data[p] && typeof data[p]==='object' && Object.keys(data[p]).length>0){ encontrada=p; datos=data[p]; break; } }
+  if(!encontrada){ let primer=Object.values(data)[0]; if(primer && primer.ip){ encontrada="(raiz)"; datos=data; } }
+  if(!encontrada){ debug("NO SE ENCONTRO CARPETA CON DATOS"); return; }
+  debug("CARPETA CON DATOS: " + encontrada);
+  procesarDatos(datos, encontrada);
+},(err)=>{ debug("ERROR PERMISO: " + err.message); });
 function procesarDatos(data, carpeta){
-  let cont=document.getElementById('contenedor');
   let entries=Object.entries(data).filter(([k,v])=> v && typeof v==='object');
-  debug("Total registros crudos en " + carpeta + ": " + entries.length);
-  // Normalizar: sacar IP de donde sea
   let normalizados=[];
   entries.forEach(([key,val])=>{
-    let ip = val.ip || val.IP || val.Ip || val.direccionIP || key;
-    // Si la llave es la IP, usarla
+    let ip = val.ip || val.IP || val.Ip || key;
     if(/^\d+\.\d+\.\d+\.\d+/.test(key)) ip=key;
-    // Si val tiene lat/lng anidado
-    let lat = val.lat ?? val.latitude ?? val.latitud ?? (val.ubicacion && val.ubicacion.lat) ?? (val.location && val.location.lat);
-    let lng = val.lng ?? val.longitude ?? val.longitud ?? (val.ubicacion && val.ubicacion.lng) ?? (val.location && val.location.lng);
+    let lat = val.lat ?? val.latitude ?? val.latitud ?? (val.ubicacion && val.ubicacion.lat);
+    let lng = val.lng ?? val.longitude ?? val.longitud ?? (val.ubicacion && val.ubicacion.lng);
     if(!ip || lat==null) return;
-    normalizados.push({key:key, ip:String(ip), ultimo:{...val, ip:String(ip), lat:lat, lng:lng, timestamp: val.timestamp || val.time || 0}});
+    normalizados.push({key:key, ip:String(ip), ultimo:{...val, ip:String(ip), lat:lat, lng:lng, timestamp: val.timestamp || 0}});
   });
-  debug("Normalizados con IP + lat/lng: " + normalizados.length);
-  if(!normalizados.length){ debug("EJEMPLO DE UN REGISTRO PARA VER SU FORMA: " + JSON.stringify(entries[0]).substring(0,500)); return; }
+  debug("Normalizados: " + normalizados.length);
   normalizados.sort((a,b)=>(b.ultimo.timestamp||0)-(a.ultimo.timestamp||0));
   conteoGlobal={}; normalizados.forEach(n=>{ conteoGlobal[n.ip]=(conteoGlobal[n.ip]||0)+1; });
   let mapaAgrupado={};
   for(let n of normalizados){ if(!mapaAgrupado[n.ip]){ mapaAgrupado[n.ip]={ip:n.ip, key:n.key, ultimo:n.ultimo, total:conteoGlobal[n.ip]}; } }
   ipsAgrupadas=Object.values(mapaAgrupado).sort((a,b)=>(b.ultimo.timestamp||0)-(a.ultimo.timestamp||0));
-  // Guardar carpeta encontrada para borrar / actualizar
-  window.carpetaActiva = carpeta==='(raiz misma)' ? '' : carpeta;
+  window.carpetaActiva = carpeta==='(raiz)' ? '' : carpeta;
   if(!ipSeleccionada || !ipsAgrupadas.find(x=>x.ip===ipSeleccionada)){ ipSeleccionada=ipsAgrupadas[0]?ipsAgrupadas[0].ip:null; ultimoKeySeleccionado=null; }
   renderIzquierda(); renderStats(); renderCentro();
 }
-function carpetaRef(key){
-  let c = window.carpetaActiva || 'ubicaciones';
-  return c ? c + '/' + key : key;
-}
+function carpetaRef(key){ let c=window.carpetaActiva||'ubicaciones'; return c?c+'/'+key:key; }
 function autoVivoON(ip, key){
   if(liveIntervals[key]) clearInterval(liveIntervals[key]);
   let rutaInfo=document.getElementById('ruta-'+key); if(rutaInfo) rutaInfo.style.display='block';
@@ -322,7 +295,7 @@ async function verHistorial(ip){
   let ipKey=String(ip).replace(/\./g,'_'); let div=document.getElementById('hist-'+ipKey);
   if(div.style.display==='block'){div.style.display='none';return;}
   let snap=await db.ref('ubicaciones_historial/'+ipKey).once('value'); let d=snap.val();
-  if(!d){div.innerHTML='Sin historial';} else {let html=''; Object.values(d).sort((a,b)=>(b.timestamp||0)-(a.timestamp||0)).forEach(v=>{html+=`${escapar(v.fechaHora||'')} - ${escapar(v.lat)}, ${escapar(v.lng)}<br>`;}); div.innerHTML=html;}
+  if(!d){div.innerHTML='Sin historial';} else {let html=''; Object.values(d).forEach(v=>{html+=`${escapar(v.fechaHora||'')} - ${escapar(v.lat)}, ${escapar(v.lng)}<br>`;}); div.innerHTML=html;}
   div.style.display='block';
 }
 function compartirWS(key,ip){
@@ -335,5 +308,6 @@ async function eliminarIP(key,ip){
   if(!confirm(`¿Eliminar esta ubicacion?\nIP: ${ip}`)) return;
   await db.ref(carpetaRef(key)).remove();
 }
+setTimeout(()=>{ let d=document.getElementById('debugBox'); if(d && d.innerText.includes('Conectando') && !d.innerText.includes('Firebase SI')){ debug("TIMEOUT 5s - Firebase no respondio. Revisa Reglas de Firebase: deben estar en true para lectura."); } },5000);
 </script>
 </body></html>
