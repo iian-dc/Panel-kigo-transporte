@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<!-- saved from url=(0046)https://kigo-transporte-dolores.web.app/login/ -->
-<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
+<html lang="es"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kigo Admin - Login</title>
 <style>
@@ -13,14 +12,22 @@
   .subtitle-admin{font-size:12px;color:#6B7280;font-weight:600;margin:0 0 22px 0;}
   
   .field{position:relative;margin-top:16px;text-align:left;}
-  .label{font-size:11px;font-weight:800;color:#111;letter-spacing:.3px;margin-bottom:6px;text-transform:uppercase;}
+  .label{font-size:11px;font-weight:800;color:#111;letter-spacing:.3px;margin-bottom:6px;text-transform:uppercase;display:flex;align-items:center;gap:6px;}
+  .label small{font-size:10px;font-weight:600;color:#9CA3AF;text-transform:none;letter-spacing:0;}
   .input-wrap{position:relative;display:flex;align-items:center;}
-  .input{width:100%;padding:14px 40px 14px 14px;border:1.5px solid #e5e7eb;border-radius:14px;font-size:14px;font-weight:600;outline:none;background:#f9fafb;transition:.2s;}
+  .input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#9CA3AF;display:flex;pointer-events:none;}
+  .input{width:100%;padding:14px 40px 14px 42px;border:1.5px solid #e5e7eb;border-radius:14px;font-size:14px;font-weight:600;outline:none;background:#f9fafb;transition:.2s;}
   .input:focus{border-color:#FFB800;background:#fff;box-shadow:0 0 0 4px rgba(255,184,0,0.15);}
+  .input:focus + .input-icon, .input-wrap:focus-within .input-icon{color:#111;}
+  .input::placeholder{color:#9CA3AF;font-weight:500;}
   .btn-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:1px solid #e5e7eb;background:#fff;display:none;align-items:center;justify-content:center;cursor:pointer;}
   .btn-clear.show{display:flex;}
+  .btn-eye{position:absolute;right:38px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#9CA3AF;}
+  .btn-eye:hover{color:#111;background:#f3f4f6;}
 
   .btn-login{width:100%;padding:16px;border:none;border-radius:14px;background:#FFB800;color:#111;font-weight:900;font-size:15px;margin-top:22px;cursor:pointer;box-shadow:0 0 20px rgba(255,184,0,0.45),0 6px 18px rgba(255,184,0,0.30);display:flex;align-items:center;justify-content:center;gap:8px;}
+  .privacy{font-size:11px;color:#9CA3AF;line-height:1.5;margin-top:12px;}
+  .privacy b{color:#6B7280;font-weight:600;}
   .error{display:none;margin-top:14px;background:#fff1f1;border:1px solid #ffdede;color:#E53935;border-radius:10px;padding:10px;text-align:center;font-size:12px;font-weight:700;}
 </style>
 </head>
@@ -34,8 +41,9 @@
   <div class="field">
     <div class="label">Usuario</div>
     <div class="input-wrap">
-      <input id="user" class="input" placeholder="Ingresa tu usuario para ingresar" oninput="toggleClear('user')">
-      <button id="clear-user" class="btn-clear" onclick="clearInput('user')">
+      <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"></path></svg></span>
+      <input id="user" class="input" placeholder="Ingresa tu usuario" autocomplete="username" oninput="toggleClear('user')">
+      <button id="clear-user" class="btn-clear" onclick="clearInput('user')" type="button" aria-label="Borrar">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"></path></svg>
       </button>
     </div>
@@ -44,14 +52,23 @@
   <div class="field">
     <div class="label">Contraseña</div>
     <div class="input-wrap">
-      <input id="pass" type="password" class="input" placeholder="Ingresa tu contraseña para ingresar" oninput="toggleClear('pass')">
-      <button id="clear-pass" class="btn-clear" onclick="clearInput('pass')">
+      <span class="input-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span>
+      <input id="pass" type="password" class="input" placeholder="Ingresa tu contraseña" autocomplete="current-password" oninput="toggleClear('pass')" style="padding-right:70px;">
+      <button id="eye-pass" class="btn-eye" onclick="togglePass()" type="button" aria-label="Ver contraseña">
+        <svg id="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <svg id="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-7 0-11-7-11-7a19.43 19.43 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 5c7 0 11 7 11 7a19.43 19.43 0 0 1-2.16 3.19M14.12 14.12A3 3 0 1 1 9.88 9.88"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+      </button>
+      <button id="clear-pass" class="btn-clear" onclick="clearInput('pass')" type="button" aria-label="Borrar">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"></path></svg>
       </button>
     </div>
   </div>
 
-  <button class="btn-login" onclick="login()">INGRESAR</button>
+  <button class="btn-login" onclick="login()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+    INGRESAR
+  </button>
+  <div class="privacy">Al ingresar aceptas la <b>política de privacidad</b> de Kigo Transporte.</div>
   <div id="error" class="error">Datos incorrectos</div>
 </div>
 
@@ -70,6 +87,22 @@ function clearInput(id){
   let input = document.getElementById(id);
   input.value = '';
   document.getElementById('clear-'+id).classList.remove('show');
+  input.focus();
+}
+
+function togglePass(){
+  let input = document.getElementById('pass');
+  let open = document.getElementById('eye-open');
+  let closed = document.getElementById('eye-closed');
+  if(input.type === 'password'){
+    input.type = 'text';
+    open.style.display = 'none';
+    closed.style.display = 'block';
+  } else {
+    input.type = 'password';
+    open.style.display = 'block';
+    closed.style.display = 'none';
+  }
   input.focus();
 }
 
@@ -95,6 +128,5 @@ document.getElementById('user').addEventListener('keydown', (e)=>{
   if(e.key==='Enter') login();
 });
 </script>
-
 
 </body></html>
