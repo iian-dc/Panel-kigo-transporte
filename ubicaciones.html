@@ -94,7 +94,17 @@ h2{font-size:18px;font-weight:900;margin:0;}
   </div>
 </div>
 <script>
-const firebaseConfig={apiKey:"AIzaSyDjxi5qxVVbC7lufDPdBWRUzkiSZ2o9gnE",authDomain:"kigo-transporte.firebaseapp.com",databaseURL:"https://kigo-transporte-default-rtdb.firebaseio.com",projectId:"kigo-transporte"};
+// BASE CORRECTA - transporte-ingreso - ingreso realta y inmediata base
+const firebaseConfig = {
+  apiKey: "AIzaSyBDc80M3efkvpMCilAIh4rXDxyva8CcgW8",
+  authDomain: "transporte-ingreso.firebaseapp.com",
+  databaseURL: "https://transporte-ingreso-default-rtdb.firebaseio.com",
+  projectId: "transporte-ingreso",
+  storageBucket: "transporte-ingreso.firebasestorage.app",
+  messagingSenderId: "100785129754",
+  appId: "1:100785129754:web:692f5a9c551d9365fd44a3",
+  measurementId: "G-XFQJF8TMDW"
+};
 firebase.initializeApp(firebaseConfig);const db=firebase.database();
 let liveIntervals={}, mapas={}, marcadores={}, estadosIP={}, rutas={}, polylines={};
 let ipsAgrupadas=[], ipSeleccionada=null, conteoGlobal={}, ultimoKeySeleccionado=null;
@@ -233,7 +243,7 @@ db.ref('ips_config').on('value',(snap)=>{
   }
 });
 
-// TODO DIRECTO DE ubicaciones - transporte ingreso realta y inmediata base
+// TODO DIRECTO DE ubicaciones - transporte-ingreso
 db.ref('ubicaciones').on('value', async(snap)=>{
   let data=snap.val();
   let cont=document.getElementById('contenedor');
