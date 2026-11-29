@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!-- saved from url=(0068)https://kigo-transporte-dolores.web.app/login/conductores/index.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conductores - Kigo</title>
+<script src="./Conductores - Kigo_files/firebase-app-compat.js.descarga"></script>
+<script src="./Conductores - Kigo_files/firebase-database-compat.js.descarga"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8fafc;font-family:Inter,system-ui}
+.header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #eee;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.btn-back{width:40px;height:40px;border-radius:12px;background:#f3f4f6;border:1px solid #eee;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:900}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.top-bar{background:#fff;border:1px solid #eee;border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.left{display:flex;gap:8px;align-items:center}
+.cat{padding:8px 14px;border-radius:999px;background:#111;color:#fff;font-size:12px;font-weight:800;border:1px solid #111;cursor:pointer}
+.cat.inactive{background:#fff;color:#666;border-color:#e5e7eb}
+.btn{padding:9px 14px;border-radius:10px;border:1px solid #eee;font-weight:800;font-size:11px;cursor:pointer}
+.btn-yellow{background:#FFC100;color:#111;border-color:#FFC100}
+.btn-dark{background:#111;color:#fff;border-color:#111}
+.card{background:#fff;border-radius:14px;border:1px solid #eee;padding:14px;margin-bottom:10px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.avatar{width:44px;height:44px;border-radius:12px;background:#FFC100;color:#111;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
+.info{flex:1}
+.info b{font-size:13px;color:#111}
+.info p{margin:2px 0;font-size:11px;color:#666}
+.stats{display:flex;gap:12px;margin-top:4px}
+.stat{font-size:11px;font-weight:800;color:#111;background:#f3f4f6;padding:4px 8px;border-radius:999px}
+.rank-num{width:32px;height:32px;border-radius:10px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+.rank-1{background:#FFC100;color:#111}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-box{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:380px}
+.input{width:100%;padding:11px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;font-weight:600;margin-bottom:8px;outline:none}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="btn-back" onclick="location.href='../dashboard.html'">←</div>
+  <div>
+    <h1 style="margin:0;font-size:16px;font-weight:900">Conductores</h1>
+    <p style="margin:0;font-size:11px;color:#888" id="contador">1 conductores</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="top-bar">
+    <div class="left">
+      <div id="btnListado" class="cat" onclick="verTab('listado')">📋 Listado</div>
+      <div id="btnRanking" class="cat inactive" onclick="verTab('ranking')">🏆 Ranking</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-yellow" onclick="abrirAgregar()">+ Agregar Conductor</button>
+    </div>
+  </div>
+
+  <div id="vistaListado">
+      <div class="card">
+        <div class="avatar">D</div>
+        <div class="info">
+          <b>David</b>
+          <p>📞 4181234567 • 🏍️ Moto • TT 125 Honda</p>
+          <div class="stats">
+            <div class="stat">📦 0 pedidos</div>
+            <div class="stat" style="color:#991B1B">activo</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <button class="btn btn-yellow" onclick="editar('driver_1789421323776')">Editar</button>
+          <button class="btn" onclick="eliminar('driver_1789421323776')" style="color:#ef4444;border-color:#fecaca">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  <div id="vistaRanking" style="display:none">
+    <div class="card">
+      <div class="rank-num rank-1">1</div>
+      <div class="avatar">D</div>
+      <div class="info">
+        <b>David</b>
+        <p>🏍️ TT 125 Honda</p>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:18px;font-weight:900;color:#111">0</div>
+        <div style="font-size:10px;color:#888;font-weight:700">PEDIDOS</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal" onclick="if(event.target===this) cerrarModal()">
+  <div class="modal-box">
+    <h3 style="margin:0 0 12px 0;font-size:14px;font-weight:900">Agregar Conductor</h3>
+    <input id="nombre" class="input" placeholder="Nombre completo">
+    <input id="telefono" class="input" placeholder="Teléfono">
+    <input id="placa" class="input" placeholder="Placa / Vehículo">
+    <select id="vehiculo" class="input">
+      <option value="moto">🏍️ Moto</option>
+      <option value="carro">🚗 Carro</option>
+    </select>
+    <input id="pedidos" class="input" type="number" placeholder="Pedidos realizados (0)">
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn" style="flex:1" onclick="cerrarModal()">Cancelar</button>
+      <button class="btn btn-yellow" style="flex:1" onclick="guardarConductor()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const firebaseConfig={apiKey:"AIzaSyDjxi5qxVVbC7lufDPdBWRUzkiSZ2o9gnE",authDomain:"kigo-transporte.firebaseapp.com",databaseURL:"https://kigo-transporte-default-rtdb.firebaseio.com",projectId:"kigo-transporte"};
+firebase.initializeApp(firebaseConfig);
+const db=firebase.database();
+
+let conductores=[];
+let tab='listado';
+
+db.ref('conductores').on('value', snap=>{
+  conductores=[];
+  snap.forEach(c=>{
+    let d=c.val(); d.id=c.key;
+    conductores.push(d);
+  });
+  pintar();
+});
+
+function verTab(t){
+  tab=t;
+  document.getElementById('btnListado').className = t==='listado' ? 'cat' : 'cat inactive';
+  document.getElementById('btnRanking').className = t==='ranking' ? 'cat' : 'cat inactive';
+  document.getElementById('vistaListado').style.display = t==='listado' ? 'block' : 'none';
+  document.getElementById('vistaRanking').style.display = t==='ranking' ? 'block' : 'none';
+  pintar();
+}
+
+function pintar(){
+  document.getElementById('contador').innerText = conductores.length+' conductores';
+  // LISTADO
+  let lista=document.getElementById('vistaListado');
+  if(conductores.length===0){ lista.innerHTML='<div style="text-align:center;padding:40px;color:#888">No hay conductores</div>'; }
+  else{
+    lista.innerHTML = conductores.map(c=>`
+      <div class="card">
+        <div class="avatar">${(c.nombre||'?').charAt(0).toUpperCase()}</div>
+        <div class="info">
+          <b>${c.nombre||'Sin nombre'}</b>
+          <p>📞 ${c.telefono||'-'} • ${c.vehiculo==='carro'?'🚗 Carro':'🏍️ Moto'} • ${c.placa||''}</p>
+          <div class="stats">
+            <div class="stat">📦 ${c.pedidos||0} pedidos</div>
+            <div class="stat" style="color:${c.estado==='activo'?'#16a34a':'#991B1B'}">${c.estado||'activo'}</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <button class="btn btn-yellow" onclick="editar('${c.id}')">Editar</button>
+          <button class="btn" onclick="eliminar('${c.id}')" style="color:#ef4444;border-color:#fecaca">Eliminar</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // RANKING
+  let ranking=[...conductores].sort((a,b)=>(b.pedidos||0)-(a.pedidos||0));
+  let rankDiv=document.getElementById('vistaRanking');
+  rankDiv.innerHTML = ranking.map((c,i)=>`
+    <div class="card">
+      <div class="rank-num ${i===0?'rank-1':''}">${i+1}</div>
+      <div class="avatar">${(c.nombre||'?').charAt(0).toUpperCase()}</div>
+      <div class="info">
+        <b>${c.nombre}</b>
+        <p>${c.vehiculo==='carro'?'🚗':'🏍️'} ${c.placa||''}</p>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:18px;font-weight:900;color:#111">${c.pedidos||0}</div>
+        <div style="font-size:10px;color:#888;font-weight:700">PEDIDOS</div>
+      </div>
+    </div>
+  `).join('') || '<div style="text-align:center;padding:40px;color:#888">Sin datos de ranking</div>';
+}
+
+function abrirAgregar(){ document.getElementById('modal').style.display='flex'; }
+function cerrarModal(){ document.getElementById('modal').style.display='none'; }
+function guardarConductor(){
+  let data={
+    nombre: document.getElementById('nombre').value,
+    telefono: document.getElementById('telefono').value,
+    placa: document.getElementById('placa').value,
+    vehiculo: document.getElementById('vehiculo').value,
+    pedidos: parseInt(document.getElementById('pedidos').value)||0,
+    estado: 'activo',
+    fecha: new Date().toLocaleDateString()
+  };
+  if(!data.nombre) return alert('Pon nombre');
+  db.ref('conductores').push(data).then(()=>{ cerrarModal(); document.getElementById('nombre').value=''; document.getElementById('telefono').value=''; document.getElementById('placa').value=''; document.getElementById('pedidos').value=''; });
+}
+function eliminar(id){ if(confirm('¿Eliminar conductor?')) db.ref('conductores/'+id).remove(); }
+function editar(id){
+  let c=conductores.find(x=>x.id===id);
+  let nuevo=prompt('Pedidos realizados:', c.pedidos||0);
+  if(nuevo!==null) db.ref('conductores/'+id+'/pedidos').set(parseInt(nuevo)||0);
+}
+</script>
+
+
+</body></html>
