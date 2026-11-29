@@ -3,7 +3,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ubicaciones - Kigo</title>
-<!-- FIREBASE POR CDN - ASI SI CARGA EN GITHUB -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -11,10 +10,9 @@
 <style>
 body{background:#f3f4f6;font-family:Inter,system-ui;padding:10px;margin:0;}
 .header{display:flex;align-items:center;gap:10px;margin:8px 2px 12px 2px;}
-.btn-back{background:#FFC100;border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.15);}
+.btn-back{background:#FFC100;border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:6px;color:#fff;}
 .btn-back svg{width:16px;height:16px;stroke:#fff;stroke-width:2.5;fill:none;}
 h2{font-size:18px;font-weight:900;margin:0;}
-.debug{background:#111;color:#7CFC00;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-all;margin-bottom:10px;font-family:monospace;}
 .layout{display:flex;gap:10px;align-items:flex-start;}
 .col-izq{width:260px;flex-shrink:0;background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 6px rgba(0,0,0,0.06);position:sticky;top:10px;max-height:calc(100vh - 80px);overflow:auto;}
 .col-medio{flex:1;min-width:0;}
@@ -59,16 +57,16 @@ h2{font-size:18px;font-weight:900;margin:0;}
 .ruta-info{font-size:10px;font-weight:700;color:#22c55e;margin-top:4px;}
 .ciudad{font-size:12px;font-weight:900;color:#111;background:#FFFBEB;border:1px solid #FFC100;border-radius:8px;padding:4px 8px;display:inline-block;margin-top:4px;}
 .detalle-extra{display:none;margin-top:8px;background:#f9fafb;border-radius:10px;padding:8px;font-size:11px;line-height:1.6;color:#374151;}
-.footer-ip{margin-top:10px;background:#FFFBEB;border:1px solid #FFC100;border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
-.total-txt{font-size:12px;font-weight:900;display:flex;align-items:center;gap:6px;}
-.btn-bloquear{border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:900;cursor:pointer;color:#fff;display:flex;align-items:center;gap:6px;}
-.btn-bloquear.bloquear{background:#ef4444;}
-.btn-bloquear.desbloquear{background:#22c55e;}
 .stats-row{display:flex;justify-content:space-between;align-items:center;background:#f9fafb;border:1px solid #eee;border-radius:10px;padding:8px 10px;margin-bottom:6px;cursor:pointer;}
 .stats-row:hover{background:#FFFBEB;border-color:#FFC100;}
 .stats-row.active{background:#111;color:#fff;}
 .stats-ip{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;display:flex;align-items:center;gap:6px;}
 .stats-count{background:#FFC100;color:#111;font-size:11px;font-weight:900;border-radius:999px;padding:3px 9px;min-width:28px;text-align:center;}
+.footer-ip{margin-top:10px;background:#FFFBEB;border:1px solid #FFC100;border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.total-txt{font-size:12px;font-weight:900;display:flex;align-items:center;gap:6px;}
+.btn-bloquear{border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:900;cursor:pointer;color:#fff;display:flex;align-items:center;gap:6px;}
+.btn-bloquear.bloquear{background:#ef4444;}
+.btn-bloquear.desbloquear{background:#22c55e;}
 .empty{padding:20px;text-align:center;color:#9ca3af;font-size:12px;font-weight:700;}
 @media(max-width:900px){.layout{flex-direction:column;}.col-izq,.col-der{width:100%;position:static;max-height:none;}}
 </style>
@@ -78,7 +76,6 @@ h2{font-size:18px;font-weight:900;margin:0;}
   <button class="btn-back" onclick="history.back()"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>Volver</button>
   <h2>Ubicaciones</h2>
 </div>
-<div id="debugBox" class="debug">Conectando a transporte-ingreso...</div>
 <div class="layout">
   <div class="col-izq">
     <div class="col-titulo"><span class="tit-left"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>LISTADO IP</span><span id="totalIps">0</span></div>
@@ -92,44 +89,27 @@ h2{font-size:18px;font-weight:900;margin:0;}
   </div>
 </div>
 <script>
-function debug(msg){ let d=document.getElementById('debugBox'); if(d) d.innerText += "\n" + msg; }
-if(typeof firebase === 'undefined'){
-  debug("ERROR: Firebase NO cargo - revisa internet / CDN");
-} else {
-  debug("Firebase SI cargo por CDN");
-}
-const firebaseConfig = {
-  apiKey: "AIzaSyBDc80M3efkvpMCilAIh4rXDxyva8CcgW8",
-  authDomain: "transporte-ingreso.firebaseapp.com",
-  databaseURL: "https://transporte-ingreso-default-rtdb.firebaseio.com",
-  projectId: "transporte-ingreso",
-  storageBucket: "transporte-ingreso.firebasestorage.app",
-  messagingSenderId: "100785129754",
-  appId: "1:100785129754:web:692f5a9c551d9365fd44a3",
-  measurementId: "G-XFQJF8TMDW"
-};
+const firebaseConfig={apiKey:"AIzaSyBDc80M3efkvpMCilAIh4rXDxyva8CcgW8",authDomain:"transporte-ingreso.firebaseapp.com",databaseURL:"https://transporte-ingreso-default-rtdb.firebaseio.com",projectId:"transporte-ingreso",storageBucket:"transporte-ingreso.firebasestorage.app",messagingSenderId:"100785129754",appId:"1:100785129754:web:692f5a9c551d9365fd44a3",measurementId:"G-XFQJF8TMDW"};
 firebase.initializeApp(firebaseConfig);const db=firebase.database();
 let liveIntervals={}, mapas={}, marcadores={}, estadosIP={}, rutas={}, polylines={};
-let ipsAgrupadas=[], ipSeleccionada=null, conteoGlobal={}, ultimoKeySeleccionado=null;
+let ipsAgrupadas=[], ipSeleccionada=null, ultimoKeySeleccionado=null;
 function escapar(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function iconoPin(){ return '<svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>'; }
 function iconoCalendario(){ return '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>'; }
 function iconoCelular(){ return '<svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"></rect><line x1="11" y1="18" x2="13" y2="18"></line></svg>'; }
 function detectarDispositivo(ua, plataforma){
   ua=ua||''; plataforma=plataforma||'';
-  let tipo='Desconocido';
-  if(/Android/i.test(ua)) tipo='Celular Android';
-  else if(/iPhone|iPad|iPod/i.test(ua)) tipo='Celular iPhone';
-  else if(/Windows/i.test(ua) || /Win32|Win64/i.test(plataforma)) tipo='Computador Windows';
-  else if(/Mac/i.test(ua)) tipo='Computador Mac';
-  else if(/Linux/i.test(ua)) tipo='Computador Linux';
-  else tipo=plataforma||'Computador';
-  return tipo;
+  if(/Android/i.test(ua)) return 'Celular Android';
+  if(/iPhone|iPad|iPod/i.test(ua)) return 'Celular iPhone';
+  if(/Windows/i.test(ua)) return 'Computador Windows';
+  if(/Mac/i.test(ua)) return 'Computador Mac';
+  if(/Linux/i.test(ua)) return 'Computador Linux';
+  return plataforma||'Computador';
 }
 async function obtenerCiudad(lat,lng){
   try{
-    let r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=10&addressdetails=1`);
-    let d = await r.json(); let addr=d.address||{};
+    let r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=10&addressdetails=1`);
+    let d=await r.json(); let addr=d.address||{};
     let ciudad=addr.city||addr.town||addr.village||addr.municipality||addr.county||"";
     let estado=addr.state||"";
     if(ciudad&&estado) return `${ciudad}, ${estado}`;
@@ -144,7 +124,7 @@ function renderIzquierda(){
   if(!ipsAgrupadas.length){ div.innerHTML='<div class="empty">Sin ubicaciones</div>'; return; }
   div.innerHTML=ipsAgrupadas.map(g=>{
     let activa=g.ip===ipSeleccionada?'active':'';
-    return `<button class="ip-item ${activa}" onclick="seleccionarIP('${escapar(g.ip)}')">${iconoPin()}<span class="ip-item-txt"><span class="ip-nombre">${escapar(g.ip)}</span><span class="ip-fecha">${escapar(g.ultimo.fechaHora||g.ultimo.fecha||'')}</span><span class="ip-badge">${g.total} ingresos</span></span></button>`;
+    return `<button class="ip-item ${activa}" onclick="seleccionarIP('${escapar(g.ip)}')">${iconoPin()}<span class="ip-item-txt"><span class="ip-nombre">${escapar(g.ip)}</span><span class="ip-fecha">${escapar(g.ultimo.fechaHora||'')}</span><span class="ip-badge">${g.total} ingresos</span></span></button>`;
   }).join('');
 }
 function renderStats(){
@@ -173,34 +153,37 @@ function renderCentro(){
   let ipKey=String(val.ip).replace(/\./g,'_');
   let estado=estadosIP[ipKey]?estadosIP[ipKey].estado:'on';
   let bloqueada=estado==='off';
-  let tipoDisp=detectarDispositivo(val.dispositivo||val.userAgent||val.ua, val.plataforma);
+  let tipoDisp=detectarDispositivo(val.dispositivo, val.plataforma);
   cont.innerHTML=`
     <div class="card">
-      <div class="top"><span class="ip">${iconoPin()} IP: ${escapar(val.ip)} (${g.total}) <span id="live-${key}"><span class="live-dot"></span> VIVO</span></span><button class="toggle ${estado}" data-ip="${escapar(val.ip)}" onclick="toggleIP('${escapar(val.ip)}')"></button></div>
+      <div class="top"><span class="ip">${iconoPin()} IP: ${escapar(val.ip)} (${g.total}) <span><span class="live-dot"></span> VIVO</span></span><button class="toggle ${estado}" data-ip="${escapar(val.ip)}" onclick="toggleIP('${escapar(val.ip)}')"></button></div>
       <div class="info">
-        <div class="info-row">${iconoCalendario()}<span>${escapar(val.fechaHora||val.fecha||'')}</span></div>
-        <div class="info-row">${iconoCelular()}<span><b>${escapar(tipoDisp)}</b> - ${escapar(val.navegador||val.browser||'N/A')}</span></div>
-        <div class="info-row">${iconoPin()}<span><span id="lat-${key}">${escapar(val.lat||val.latitude)}</span>, <span id="lng-${key}">${escapar(val.lng||val.longitude)}</span></span></div>
+        <div class="info-row">${iconoCalendario()}<span>${escapar(val.fechaHora||'')}</span></div>
+        <div class="info-row">${iconoCelular()}<span><b>${escapar(tipoDisp)}</b> - ${escapar(val.navegador||'N/A')}</span></div>
+        <div class="info-row">${iconoPin()}<span><span id="lat-${key}">${escapar(val.lat)}</span>, <span id="lng-${key}">${escapar(val.lng)}</span></span></div>
         <span id="ciudad-${key}" class="ciudad">Detectando ciudad...</span>
       </div>
       <button class="btn btn-copy" style="margin-top:8px;width:100%;justify-content:center;" onclick="toggleDetalle('${key}')">Ver toda la informacion</button>
       <div id="detalle-${key}" class="detalle-extra">
-        <b>Fecha:</b> ${escapar(val.fechaHora||val.fecha||'N/A')}<br>
+        <b>Fecha:</b> ${escapar(val.fechaHora||'N/A')}<br>
         <b>Tipo:</b> ${escapar(tipoDisp)}<br>
-        <b>Por donde ingreso:</b> ${escapar(val.navegador||val.browser||'N/A')}<br>
-        <b>Dispositivo:</b> ${escapar(val.dispositivo||val.userAgent||val.ua||'N/A')}<br>
-        <b>Bateria:</b> ${escapar(val.bateria||val.battery||'N/A')}<br>
-        <b>Wi-Fi / Conexion:</b> ${escapar(val.conexion||val.connection||'N/A')}<br>
-        <b>Latitud:</b> ${escapar(val.lat||val.latitude)}<br>
-        <b>Longitud:</b> ${escapar(val.lng||val.longitude)}<br>
-        <b>Datos crudos:</b> ${escapar(JSON.stringify(val).substring(0,500))}
+        <b>Por donde ingreso / Navegador:</b> ${escapar(val.navegador||'N/A')}<br>
+        <b>Dispositivo / User Agent:</b> ${escapar(val.dispositivo||'N/A')}<br>
+        <b>Plataforma:</b> ${escapar(val.plataforma||'N/A')}<br>
+        <b>Bateria:</b> ${escapar(val.bateria||'N/A')}<br>
+        <b>Wi-Fi / Conexion:</b> ${escapar(val.conexion||'N/A')}<br>
+        <b>Precision:</b> ${escapar(val.accuracy||'N/A')}<br>
+        <b>Latitud:</b> ${escapar(val.lat)}<br>
+        <b>Longitud:</b> ${escapar(val.lng)}<br>
+        <b>Ciudad:</b> <span id="ciudad-detalle-${key}">Detectando...</span><br>
+        <b>Timestamp:</b> ${escapar(val.timestamp||'')}
       </div>
       <div id="map-${key}" class="map"></div>
       <div id="ruta-${key}" class="ruta-info">En vivo - Rappi style - moviendose en tiempo real</div>
       <div class="btns">
         <button class="btn btn-map" onclick="abrirMaps('${key}')">Maps</button>
         <button class="btn btn-copy" onclick="copiarIP('${escapar(val.ip)}')">IP</button>
-        <button class="btn btn-live" id="btnLive-${key}">VIVO ON</button>
+        <button class="btn btn-live">VIVO ON</button>
         <button class="btn btn-copy" onclick="verHistorial('${escapar(val.ip)}')">Hist (${g.total})</button>
         <button class="btn btn-ws" onclick="compartirWS('${key}','${escapar(val.ip)}')">Compartir</button>
         <button class="btn btn-del" onclick="eliminarIP('${key}','${escapar(val.ip)}')">Eliminar</button>
@@ -211,76 +194,66 @@ function renderCentro(){
         ${bloqueada?`<button class="btn-bloquear desbloquear" onclick="toggleIP('${escapar(val.ip)}')">Desbloquear IP</button>`:`<button class="btn-bloquear bloquear" onclick="toggleIP('${escapar(val.ip)}')">Bloquear IP</button>`}
       </div>
     </div>`;
-  let la=val.lat||val.latitude, lo=val.lng||val.longitude;
-  obtenerCiudad(la, lo).then(ciudad=>{
+  obtenerCiudad(val.lat,val.lng).then(ciudad=>{
     let el=document.getElementById('ciudad-'+key); if(el) el.innerText=ciudad;
+    let el2=document.getElementById('ciudad-detalle-'+key); if(el2) el2.innerText=ciudad;
   });
   setTimeout(()=>{
     if(document.getElementById('map-'+key)){
-      let map=L.map('map-'+key,{zoomControl:false}).setView([la,lo],15);
+      let map=L.map('map-'+key,{zoomControl:false}).setView([val.lat,val.lng],15);
       L.tileLayer('http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',{maxZoom:20,subdomains:['mt0','mt1','mt2','mt3']}).addTo(map);
-      let marker=L.marker([la,lo],{draggable:true}).addTo(map);
-      mapas[key]=map; marcadores[key]=marker; rutas[key]=[[la,lo]];
+      let marker=L.marker([val.lat,val.lng],{draggable:true}).addTo(map);
+      mapas[key]=map; marcadores[key]=marker; rutas[key]=[[val.lat,val.lng]];
       polylines[key]=L.polyline(rutas[key],{color:'#22c55e',weight:4,opacity:0.8}).addTo(map);
+      marker.on('dragend', async(e)=>{ let pos=e.target.getLatLng(); if(confirm('¿Actualizar?')){ await db.ref('seguimiento_de_ubicaciones/'+key).update({lat:pos.lat,lng:pos.lng}); } });
       autoVivoON(val.ip, key);
     }
   },150);
 }
 function toggleDetalle(key){ let d=document.getElementById('detalle-'+key); if(!d) return; d.style.display=d.style.display==='block'?'none':'block'; }
 db.ref('ips_config').on('value',(snap)=>{ estadosIP=snap.val()||{}; });
-db.ref('/').on('value',(snap)=>{
+// VISUAL DESDE SEGUIMIENTO_DE_UBICACIONES - AUNQUE SE BORRE UBICACIONES, AQUI QUEDA
+db.ref('seguimiento_de_ubicaciones').on('value',(snap)=>{
   let data=snap.val();
-  if(!data){ debug("ROOT VACIO - No hay nada en transporte-ingreso"); return; }
-  let keys=Object.keys(data);
-  debug("ROOT KEYS: " + keys.join(", "));
-  keys.forEach(k=>{
-    let v=data[k]; let cant=(v && typeof v==='object')?Object.keys(v).length:String(v).substring(0,50);
-    debug(" - " + k + " | cantidad: " + cant);
-    if(v && typeof v==='object'){ let pk=Object.keys(v)[0]; debug("   primer hijo: " + pk + " = " + JSON.stringify(v[pk]).substring(0,300)); }
-  });
-  let posibles=['ubicaciones','ingresos','registros','clientes','visitas','seguimiento','transporte','ubicacion'];
-  let encontrada=null; let datos=null;
-  for(let p of posibles){ if(data[p] && typeof data[p]==='object' && Object.keys(data[p]).length>0){ encontrada=p; datos=data[p]; break; } }
-  if(!encontrada){ let primer=Object.values(data)[0]; if(primer && primer.ip){ encontrada="(raiz)"; datos=data; } }
-  if(!encontrada){ debug("NO SE ENCONTRO CARPETA CON DATOS"); return; }
-  debug("CARPETA CON DATOS: " + encontrada);
-  procesarDatos(datos, encontrada);
-},(err)=>{ debug("ERROR PERMISO: " + err.message); });
-function procesarDatos(data, carpeta){
-  let entries=Object.entries(data).filter(([k,v])=> v && typeof v==='object');
-  let normalizados=[];
-  entries.forEach(([key,val])=>{
-    let ip = val.ip || val.IP || val.Ip || key;
-    if(/^\d+\.\d+\.\d+\.\d+/.test(key)) ip=key;
-    let lat = val.lat ?? val.latitude ?? val.latitud ?? (val.ubicacion && val.ubicacion.lat);
-    let lng = val.lng ?? val.longitude ?? val.longitud ?? (val.ubicacion && val.ubicacion.lng);
-    if(!ip || lat==null) return;
-    normalizados.push({key:key, ip:String(ip), ultimo:{...val, ip:String(ip), lat:lat, lng:lng, timestamp: val.timestamp || 0}});
-  });
-  debug("Normalizados: " + normalizados.length);
-  normalizados.sort((a,b)=>(b.ultimo.timestamp||0)-(a.ultimo.timestamp||0));
-  conteoGlobal={}; normalizados.forEach(n=>{ conteoGlobal[n.ip]=(conteoGlobal[n.ip]||0)+1; });
-  let mapaAgrupado={};
-  for(let n of normalizados){ if(!mapaAgrupado[n.ip]){ mapaAgrupado[n.ip]={ip:n.ip, key:n.key, ultimo:n.ultimo, total:conteoGlobal[n.ip]}; } }
-  ipsAgrupadas=Object.values(mapaAgrupado).sort((a,b)=>(b.ultimo.timestamp||0)-(a.ultimo.timestamp||0));
-  window.carpetaActiva = carpeta==='(raiz)' ? '' : carpeta;
+  let cont=document.getElementById('contenedor');
+  if(!data){
+    ipsAgrupadas=[]; ipSeleccionada=null; ultimoKeySeleccionado=null;
+    document.getElementById('listaIzq').innerHTML="Sin ubicaciones";
+    document.getElementById('listaStats').innerHTML="Sin datos";
+    document.getElementById('totalGeneral').innerText='Total ingresos: 0';
+    cont.innerHTML="Sin ubicaciones"; return;
+  }
+  let entries=Object.entries(data).filter(([k,v])=> v && v.ip && !String(k).endsWith('_live')).sort((a,b)=>(b[1].timestamp||0)-(a[1].timestamp||0));
+  let conteo={}; entries.forEach(([k,v])=>{ conteo[v.ip]=(conteo[v.ip]||0)+1; });
+  let mapa={};
+  for(let [key,val] of entries){ if(!mapa[val.ip]){ mapa[val.ip]={ip:val.ip, key:key, ultimo:val, total:conteo[val.ip]}; } }
+  ipsAgrupadas=Object.values(mapa).sort((a,b)=>(b.ultimo.timestamp||0)-(a.ultimo.timestamp||0));
   if(!ipSeleccionada || !ipsAgrupadas.find(x=>x.ip===ipSeleccionada)){ ipSeleccionada=ipsAgrupadas[0]?ipsAgrupadas[0].ip:null; ultimoKeySeleccionado=null; }
   renderIzquierda(); renderStats(); renderCentro();
-}
-function carpetaRef(key){ let c=window.carpetaActiva||'ubicaciones'; return c?c+'/'+key:key; }
+});
 function autoVivoON(ip, key){
   if(liveIntervals[key]) clearInterval(liveIntervals[key]);
-  let rutaInfo=document.getElementById('ruta-'+key); if(rutaInfo) rutaInfo.style.display='block';
   if(!rutas[key]) rutas[key]=[];
   let ipKeyLive=String(ip).replace(/\./g,'_')+'_live';
-  db.ref(carpetaRef(ipKeyLive)).on('value', snap=>{
+  db.ref('seguimiento_de_ubicaciones/'+ipKeyLive).on('value', snap=>{
     let data=snap.val(); if(!data) return;
-    let lat=parseFloat(data.lat||data.latitude); let lng=parseFloat(data.lng||data.longitude);
+    let lat=parseFloat(data.lat); let lng=parseFloat(data.lng);
     if(marcadores[key]) marcadores[key].setLatLng([lat,lng]);
     if(mapas[key]) mapas[key].panTo([lat,lng],{animate:true});
     let ls=document.getElementById('lat-'+key); if(ls) ls.innerText=lat;
     let lngs=document.getElementById('lng-'+key); if(lngs) lngs.innerText=lng;
   });
+  liveIntervals[key]=setInterval(async()=>{
+    let snap=await db.ref('seguimiento_de_ubicaciones').orderByChild('ip').equalTo(ip).once('value');
+    let vals=snap.val(); if(!vals) return;
+    let ultimo=Object.entries(vals).sort((a,b)=>(b[1].timestamp||0)-(a[1].timestamp||0))[0];
+    if(!ultimo) return;
+    let data=ultimo[1]; let lat=parseFloat(data.lat); let lng=parseFloat(data.lng);
+    if(marcadores[key]) marcadores[key].setLatLng([lat,lng]);
+    if(mapas[key]) mapas[key].panTo([lat,lng],{animate:true});
+    let ls=document.getElementById('lat-'+key); if(ls) ls.innerText=lat;
+    let lngs=document.getElementById('lng-'+key); if(lngs) lngs.innerText=lng;
+  },3000);
 }
 async function toggleIP(ip){
   let ipKey=String(ip).replace(/\./g,'_'); let actual=estadosIP[ipKey]?estadosIP[ipKey].estado:'on'; let nuevo=actual==='on'?'off':'on';
@@ -294,8 +267,8 @@ function copiarIP(ip){navigator.clipboard.writeText(ip);}
 async function verHistorial(ip){
   let ipKey=String(ip).replace(/\./g,'_'); let div=document.getElementById('hist-'+ipKey);
   if(div.style.display==='block'){div.style.display='none';return;}
-  let snap=await db.ref('ubicaciones_historial/'+ipKey).once('value'); let d=snap.val();
-  if(!d){div.innerHTML='Sin historial';} else {let html=''; Object.values(d).forEach(v=>{html+=`${escapar(v.fechaHora||'')} - ${escapar(v.lat)}, ${escapar(v.lng)}<br>`;}); div.innerHTML=html;}
+  let snap=await db.ref('seguimiento_de_ubicaciones_historial/'+ipKey).once('value'); let d=snap.val();
+  if(!d){div.innerHTML='Sin historial';} else {let html=''; Object.values(d).sort((a,b)=>(b.timestamp||0)-(a.timestamp||0)).forEach(v=>{html+=`${escapar(v.fechaHora||'')} - ${escapar(v.lat)}, ${escapar(v.lng)}<br>`;}); div.innerHTML=html;}
   div.style.display='block';
 }
 function compartirWS(key,ip){
@@ -305,9 +278,8 @@ function compartirWS(key,ip){
   window.open(`https://wa.me/?text=${mensaje}`,'_blank');
 }
 async function eliminarIP(key,ip){
-  if(!confirm(`¿Eliminar esta ubicacion?\nIP: ${ip}`)) return;
-  await db.ref(carpetaRef(key)).remove();
+  if(!confirm(`¿Eliminar esta ubicacion de SEGUIMIENTO?\nIP: ${ip}\n\nOjo: esto solo borra de seguimiento, en ubicaciones queda igual.`)) return;
+  await db.ref('seguimiento_de_ubicaciones/'+key).remove();
 }
-setTimeout(()=>{ let d=document.getElementById('debugBox'); if(d && d.innerText.includes('Conectando') && !d.innerText.includes('Firebase SI')){ debug("TIMEOUT 5s - Firebase no respondio. Revisa Reglas de Firebase: deben estar en true para lectura."); } },5000);
 </script>
 </body></html>
