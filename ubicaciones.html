@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- saved from url=(0068)https://kigo-transporte-dolores.web.app/login/ubicaciones/index.html -->
-<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<html lang="es"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ubicaciones - Kigo</title>
 <script src="./Ubicaciones - Kigo_files/firebase-app-compat.js.descarga"></script>
@@ -12,6 +12,20 @@ body{background:#f3f4f6;font-family:Inter,system-ui;padding:10px;margin:0;}
 .header{display:flex;align-items:center;gap:10px;margin:8px 2px 12px 2px;}
 .btn-back{background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
 h2{font-size:16px;font-weight:900;margin:0;}
+.layout{display:flex;gap:10px;align-items:flex-start;}
+.col-izq{width:260px;flex-shrink:0;background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 6px rgba(0,0,0,0.06);position:sticky;top:10px;max-height:calc(100vh - 80px);overflow:auto;}
+.col-medio{flex:1;min-width:0;}
+.col-der{width:260px;flex-shrink:0;background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 6px rgba(0,0,0,0.06);position:sticky;top:10px;max-height:calc(100vh - 80px);overflow:auto;}
+.col-titulo{font-size:12px;font-weight:900;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;}
+.col-titulo span:last-child{background:#FFC100;border-radius:999px;padding:2px 8px;font-size:10px;}
+.ip-item{width:100%;text-align:left;background:#f9fafb;border:1px solid #eee;border-radius:10px;padding:9px 10px;margin-bottom:6px;cursor:pointer;font-family:inherit;}
+.ip-item:hover{background:#FFFBEB;border-color:#FFC100;}
+.ip-item.active{background:#111;color:#fff;border-color:#111;}
+.ip-item.active .ip-fecha{color:#cbd5e1;}
+.ip-nombre{font-weight:800;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;}
+.ip-fecha{font-size:10px;color:#6b7280;display:block;margin-top:2px;}
+.ip-badge{display:inline-block;font-size:10px;font-weight:800;background:#FFC100;color:#111;border-radius:999px;padding:1px 7px;margin-top:4px;}
+.ip-item.active .ip-badge{background:#FFC100;}
 .card{background:#fff;border-radius:14px;padding:10px 10px 8px 10px;margin-bottom:10px;box-shadow:0 1px 6px rgba(0,0,0,0.06);}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
 .ip{font-weight:800;font-size:12px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -21,7 +35,7 @@ h2{font-size:16px;font-weight:900;margin:0;}
 .toggle.on::after{left:18px;}
 .info{font-size:10.5px;color:#4b5563;line-height:1.4;margin:4px 0;}
 .info b{color:#111;}
-.map{width:100%;height:130px;border-radius:10px;margin-top:6px;}
+.map{width:100%;height:280px;border-radius:10px;margin-top:6px;}
 .btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
 .btn{border:none;border-radius:999px;padding:6px 10px;font-size:10.5px;font-weight:700;cursor:pointer;}
 .btn-map{background:#111;color:#fff;}
@@ -34,6 +48,23 @@ h2{font-size:16px;font-weight:900;margin:0;}
 @keyframes pulse{0%{opacity:1}50%{opacity:0.3}100%{opacity:1}}
 .ruta-info{font-size:10px;font-weight:700;color:#22c55e;margin-top:4px;}
 .ciudad{font-size:12px;font-weight:900;color:#111;background:#FFFBEB;border:1px solid #FFC100;border-radius:8px;padding:4px 8px;display:inline-block;margin-top:4px;}
+.detalle-extra{display:none;margin-top:8px;background:#f9fafb;border-radius:10px;padding:8px;font-size:11px;line-height:1.5;color:#374151;}
+.detalle-extra b{color:#111;}
+.footer-ip{margin-top:10px;background:#FFFBEB;border:1px solid #FFC100;border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;}
+.total-txt{font-size:12px;font-weight:900;}
+.btn-bloquear{border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:900;cursor:pointer;color:#fff;}
+.btn-bloquear.bloquear{background:#ef4444;}
+.btn-bloquear.desbloquear{background:#22c55e;}
+.stats-row{display:flex;justify-content:space-between;align-items:center;background:#f9fafb;border:1px solid #eee;border-radius:10px;padding:8px 10px;margin-bottom:6px;cursor:pointer;}
+.stats-row:hover{background:#FFFBEB;border-color:#FFC100;}
+.stats-row.active{background:#111;color:#fff;}
+.stats-ip{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;}
+.stats-count{background:#FFC100;color:#111;font-size:11px;font-weight:900;border-radius:999px;padding:3px 9px;min-width:28px;text-align:center;}
+.empty{padding:20px;text-align:center;color:#9ca3af;font-size:12px;font-weight:700;}
+@media(max-width:900px){
+  .layout{flex-direction:column;}
+  .col-izq,.col-der{width:100%;position:static;max-height:none;}
+}
 </style>
 </head>
 <body>
@@ -41,659 +72,32 @@ h2{font-size:16px;font-weight:900;margin:0;}
   <button class="btn-back" onclick="history.back()">← Volver</button>
   <h2>Listado IP - Kigo Transporte</h2>
 </div>
-<div id="contenedor"><div class="card">
-      <div class="top">
-        <span class="ip">IP: 187.243.48.110 (3) <span id="live-1795744223145"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="187.243.48.110" onclick="toggleIP('187.243.48.110')"></button>
-      </div>
-      <div class="info">
-        📅 26/11/2026, 7:50:23 p.m.<br>
-        <b>📱 Celular Android</b> - 🌐 N/A<br>
-        📱 Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gec<br>
-        🔋 N/A | 📶 N/A | 🎯 40.45500183105469m<br>
-        📍 <span id="lat-1795744223145">21.1460625</span>, <span id="lng-1795744223145">-100.9509707</span><br>
-        <span id="ciudad-1795744223145" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1795744223145" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(344px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(600px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(344px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(600px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(88px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(856px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(88px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(856px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7192&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-168px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1112px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7192&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-168px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1112px, 67px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84198e+06px, 3.68998e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1795744223145" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1795744223145')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('187.243.48.110')">IP</button>
-        <button class="btn btn-live" id="btnLive-1795744223145">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('187.243.48.110')">Hist (3)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1795744223145','187.243.48.110')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1795744223145','187.243.48.110')">🗑️</button>
-      </div>
-      <div id="hist-187_243_48_110" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 187.243.48.110 (3) <span id="live-187_243_48_110_live"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="187.243.48.110" onclick="toggleIP('187.243.48.110')"></button>
-      </div>
-      <div class="info">
-        📅 26/11/2026, 7:50:23 p.m.<br>
-        <b>📱 Celular Android</b> - 🌐 N/A<br>
-        📱 Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gec<br>
-        🔋 N/A | 📶 N/A | 🎯 40.45500183105469m<br>
-        📍 <span id="lat-187_243_48_110_live">21.1460625</span>, <span id="lng-187_243_48_110_live">-100.9509707</span><br>
-        <span id="ciudad-187_243_48_110_live" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-187_243_48_110_live" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(344px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(600px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(344px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(600px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(88px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(856px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(88px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(856px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7192&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-168px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1112px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7192&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-168px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1112px, 67px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84198e+06px, 3.68998e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-187_243_48_110_live" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('187_243_48_110_live')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('187.243.48.110')">IP</button>
-        <button class="btn btn-live" id="btnLive-187_243_48_110_live">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('187.243.48.110')">Hist (3)</button>
-        <button class="btn btn-ws" onclick="compartirWS('187_243_48_110_live','187.243.48.110')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('187_243_48_110_live','187.243.48.110')">🗑️</button>
-      </div>
-      <div id="hist-187_243_48_110" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 187.243.48.110 (3) <span id="live-1795744217885"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="187.243.48.110" onclick="toggleIP('187.243.48.110')"></button>
-      </div>
-      <div class="info">
-        📅 26/11/2026, 7:50:17 p.m.<br>
-        <b>📱 Celular Android</b> - 🌐 Chrome<br>
-        📱 Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gec<br>
-        🔋 50% | 📶 4g | 🎯 19.413000106811523m<br>
-        📍 <span id="lat-1795744217885">21.1460625</span>, <span id="lng-1795744217885">-100.9509707</span><br>
-        <span id="ciudad-1795744217885" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1795744217885" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(344px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(600px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(344px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(600px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(88px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(856px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(88px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(856px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7192&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-168px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1112px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7192&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-168px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1112px, 67px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M656 65L656 65"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84198e+06px, 3.68998e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1795744217885" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1795744217885')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('187.243.48.110')">IP</button>
-        <button class="btn btn-live" id="btnLive-1795744217885">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('187.243.48.110')">Hist (3)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1795744217885','187.243.48.110')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1795744217885','187.243.48.110')">🗑️</button>
-      </div>
-      <div id="hist-187_243_48_110" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 148.224.32.8 (4) <span id="live-148_224_32_8_live"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="148.224.32.8" onclick="toggleIP('148.224.32.8')"></button>
-      </div>
-      <div class="info">
-        📅 22/11/2026, 3:55:10 p.m.<br>
-        <b>📱 Celular iPhone</b> - 🌐 N/A<br>
-        📱 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605<br>
-        🔋 N/A | 📶 N/A | 🎯 11.419900917745139m<br>
-        📍 <span id="lat-148_224_32_8_live">21.166547457873794</span>, <span id="lng-148_224_32_8_live">-100.9428887439456</span><br>
-        <span id="ciudad-148_224_32_8_live" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-148_224_32_8_live" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(411px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(667px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(411px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(667px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(155px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(923px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(155px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(923px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-101px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1179px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-101px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1179px, 67px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(655px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(655px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84216e+06px, 3.68947e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-148_224_32_8_live" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('148_224_32_8_live')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('148.224.32.8')">IP</button>
-        <button class="btn btn-live" id="btnLive-148_224_32_8_live">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('148.224.32.8')">Hist (4)</button>
-        <button class="btn btn-ws" onclick="compartirWS('148_224_32_8_live','148.224.32.8')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('148_224_32_8_live','148.224.32.8')">🗑️</button>
-      </div>
-      <div id="hist-148_224_32_8" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 148.224.32.8 (4) <span id="live-1795384510659"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="148.224.32.8" onclick="toggleIP('148.224.32.8')"></button>
-      </div>
-      <div class="info">
-        📅 22/11/2026, 3:55:10 p.m.<br>
-        <b>📱 Celular iPhone</b> - 🌐 N/A<br>
-        📱 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605<br>
-        🔋 N/A | 📶 N/A | 🎯 11.419900917745139m<br>
-        📍 <span id="lat-1795384510659">21.166547457873794</span>, <span id="lng-1795384510659">-100.9428887439456</span><br>
-        <span id="ciudad-1795384510659" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1795384510659" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(411px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(667px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(411px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(667px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(155px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(923px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(155px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(923px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-101px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1179px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-101px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1179px, 67px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(655px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(655px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84216e+06px, 3.68947e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1795384510659" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1795384510659')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('148.224.32.8')">IP</button>
-        <button class="btn btn-live" id="btnLive-1795384510659">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('148.224.32.8')">Hist (4)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1795384510659','148.224.32.8')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1795384510659','148.224.32.8')">🗑️</button>
-      </div>
-      <div id="hist-148_224_32_8" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 148.224.32.8 (4) <span id="live-1795384506055"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="148.224.32.8" onclick="toggleIP('148.224.32.8')"></button>
-      </div>
-      <div class="info">
-        📅 22/11/2026, 3:55:06 p.m.<br>
-        <b>📱 Celular iPhone</b> - 🌐 Otro<br>
-        📱 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605<br>
-        🔋 N/A | 📶 N/A | 🎯 12.98886752750018m<br>
-        📍 <span id="lat-1795384506055">21.166547457873794</span>, <span id="lng-1795384506055">-100.9428887439456</span><br>
-        <span id="ciudad-1795384506055" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1795384506055" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(411px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(667px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(411px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(667px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(155px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(923px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(155px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(923px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-101px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1179px, -189px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-101px, 67px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1179px, 67px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M655 65L655 65"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(655px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(655px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84216e+06px, 3.68947e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1795384506055" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1795384506055')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('148.224.32.8')">IP</button>
-        <button class="btn btn-live" id="btnLive-1795384506055">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('148.224.32.8')">Hist (4)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1795384506055','148.224.32.8')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1795384506055','148.224.32.8')">🗑️</button>
-      </div>
-      <div id="hist-148_224_32_8" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 45.231.108.57 (1) <span id="live-1795114845040"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="45.231.108.57" onclick="toggleIP('45.231.108.57')"></button>
-      </div>
-      <div class="info">
-        📅 19/11/2026, 1:00:45 p.m.<br>
-        <b>📱 Celular Android</b> - 🌐 Chrome<br>
-        📱 Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gec<br>
-        🔋 80% | 📶 4g | 🎯 20m<br>
-        📍 <span id="lat-1795114845040">21.9374575</span>, <span id="lng-1795114845040">-100.8381881</span><br>
-        <span id="ciudad-1795114845040" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1795114845040" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7205&amp;y=14336&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(532px, -75px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7204&amp;y=14336&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(276px, -75px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7206&amp;y=14336&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(788px, -75px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7203&amp;y=14336&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(20px, -75px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7207&amp;y=14336&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1044px, -75px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7202&amp;y=14336&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-236px, -75px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7208&amp;y=14336&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1300px, -75px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.8446e+06px, 3.67016e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1795114845040" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1795114845040')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('45.231.108.57')">IP</button>
-        <button class="btn btn-live" id="btnLive-1795114845040">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('45.231.108.57')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1795114845040','45.231.108.57')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1795114845040','45.231.108.57')">🗑️</button>
-      </div>
-      <div id="hist-45_231_108_57" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 200.68.185.17 (1) <span id="live-1794867423336"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="200.68.185.17" onclick="toggleIP('200.68.185.17')"></button>
-      </div>
-      <div class="info">
-        📅 16/11/2026, 4:17:03 p.m.<br>
-        <b>📱 Celular Android</b> - 🌐 Chrome<br>
-        📱 Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gec<br>
-        🔋 55% | 📶 4g | 🎯 14.085000038146973m<br>
-        📍 <span id="lat-1794867423336">21.1521591</span>, <span id="lng-1794867423336">-100.9532763</span><br>
-        <span id="ciudad-1794867423336" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1794867423336" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(397px, -37px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(653px, -37px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(141px, -37px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(909px, -37px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7192&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-115px, -37px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1165px, -37px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(655px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(655px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84192e+06px, 3.68983e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1794867423336" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1794867423336')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('200.68.185.17')">IP</button>
-        <button class="btn btn-live" id="btnLive-1794867423336">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('200.68.185.17')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1794867423336','200.68.185.17')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1794867423336','200.68.185.17')">🗑️</button>
-      </div>
-      <div id="hist-200_68_185_17" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 187.243.49.2 (1) <span id="live-1794579246776"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="187.243.49.2" onclick="toggleIP('187.243.49.2')"></button>
-      </div>
-      <div class="info">
-        📅 13/11/2026, 08:14:06<br>
-        <b>📱 Celular Android</b> - 🌐 Chrome<br>
-        📱 Mozilla/5.0 (Linux; Android 10; EVE-LX3; HMSCore 6.16.4.362) AppleWebK<br>
-        🔋 12% | 📶 4g | 🎯 15.699999809265137m<br>
-        📍 <span id="lat-1794579246776">21.1668958</span>, <span id="lng-1794579246776">-100.9236033</span><br>
-        <span id="ciudad-1794579246776" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1794579246776" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(474px, -181px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(730px, -181px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(474px, 75px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(730px, 75px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(218px, -181px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(986px, -181px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(218px, 75px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(986px, 75px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-38px, -181px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7200&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1242px, -181px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-38px, 75px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7200&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1242px, 75px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84261e+06px, 3.68946e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1794579246776" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1794579246776')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('187.243.49.2')">IP</button>
-        <button class="btn btn-live" id="btnLive-1794579246776">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('187.243.49.2')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1794579246776','187.243.49.2')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1794579246776','187.243.49.2')">🗑️</button>
-      </div>
-      <div id="hist-187_243_49_2" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 187.140.55.104 (1) <span id="live-1794423407036"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="187.140.55.104" onclick="toggleIP('187.140.55.104')"></button>
-      </div>
-      <div class="info">
-        📅 11/11/2026, 12:56:47 p.m.<br>
-        <b>📱 Celular iPhone</b> - 🌐 Otro<br>
-        📱 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605<br>
-        🔋 N/A | 📶 N/A | 🎯 9.654619951196844m<br>
-        📍 <span id="lat-1794423407036">21.157466443295167</span>, <span id="lng-1794423407036">-100.9163316954603</span><br>
-        <span id="ciudad-1794423407036" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1794423407036" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(304px, -160px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(560px, -160px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(304px, 96px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(560px, 96px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(48px, -160px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(816px, -160px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(48px, 96px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(816px, 96px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-208px, -160px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7200&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1072px, -160px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-208px, 96px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7200&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1072px, 96px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(655px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(655px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84278e+06px, 3.6897e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1794423407036" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1794423407036')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('187.140.55.104')">IP</button>
-        <button class="btn btn-live" id="btnLive-1794423407036">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('187.140.55.104')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1794423407036','187.140.55.104')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1794423407036','187.140.55.104')">🗑️</button>
-      </div>
-      <div id="hist-187_140_55_104" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 187.243.48.12 (1) <span id="live-1794266384317"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="187.243.48.12" onclick="toggleIP('187.243.48.12')"></button>
-      </div>
-      <div class="info">
-        📅 9/11/2026, 5:19:44 p.m.<br>
-        <b>📱 Celular iPhone</b> - 🌐 Otro<br>
-        📱 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605<br>
-        🔋 N/A | 📶 N/A | 🎯 13.22519129804827m<br>
-        📍 <span id="lat-1794266384317">21.154271619803122</span>, <span id="lng-1794266384317">-100.93080313300432</span><br>
-        <span id="ciudad-1794266384317" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1794266384317" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(386px, -240px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(642px, -240px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(386px, 16px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(642px, 16px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(130px, -240px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(898px, -240px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(130px, 16px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(898px, 16px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-126px, -240px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1154px, -240px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-126px, 16px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1154px, 16px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84245e+06px, 3.68978e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1794266384317" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1794266384317')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('187.243.48.12')">IP</button>
-        <button class="btn btn-live" id="btnLive-1794266384317">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('187.243.48.12')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1794266384317','187.243.48.12')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1794266384317','187.243.48.12')">🗑️</button>
-      </div>
-      <div id="hist-187_243_48_12" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 187.243.52.62 (1) <span id="live-1793687036211"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="187.243.52.62" onclick="toggleIP('187.243.52.62')"></button>
-      </div>
-      <div class="info">
-        📅 3/11/2026, 12:23:56 a.m.<br>
-        <b>📱 Celular iPhone</b> - 🌐 Otro<br>
-        📱 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605<br>
-        🔋 N/A | 📶 N/A | 🎯 19.983679454810407m<br>
-        📍 <span id="lat-1793687036211">21.15138140108684</span>, <span id="lng-1793687036211">-100.96249827281656</span><br>
-        <span id="ciudad-1793687036211" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1793687036211" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(356px, -56px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(612px, -56px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7192&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(100px, -56px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(868px, -56px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7191&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-156px, -56px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1124px, -56px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(655px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(655px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84171e+06px, 3.68985e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1793687036211" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1793687036211')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('187.243.52.62')">IP</button>
-        <button class="btn btn-live" id="btnLive-1793687036211">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('187.243.52.62')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1793687036211','187.243.52.62')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1793687036211','187.243.52.62')">🗑️</button>
-      </div>
-      <div id="hist-187_243_52_62" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 148.224.32.8 (4) <span id="live-1793677554615"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="148.224.32.8" onclick="toggleIP('148.224.32.8')"></button>
-      </div>
-      <div class="info">
-        📅 2/11/2026, 9:45:54 p.m.<br>
-        <b>📱 Celular iPhone</b> - 🌐 Otro<br>
-        📱 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605<br>
-        🔋 N/A | 📶 N/A | 🎯 14.29579905987311m<br>
-        📍 <span id="lat-1793677554615">21.166547457873794</span>, <span id="lng-1793677554615">-100.9428887439456</span><br>
-        <span id="ciudad-1793677554615" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1793677554615" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(1px, -1px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(410px, -188px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(666px, -188px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(410px, 68px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(666px, 68px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(154px, -188px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(922px, -188px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(154px, 68px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(922px, 68px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-102px, -188px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1178px, -188px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-102px, 68px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1178px, 68px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-132 -12 1573 156" style="transform: translate3d(-132px, -12px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M655 65L654 66"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(654px, 66px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(654px, 66px, 0px); z-index: 66;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84216e+06px, 3.68947e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1793677554615" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1793677554615')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('148.224.32.8')">IP</button>
-        <button class="btn btn-live" id="btnLive-1793677554615">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('148.224.32.8')">Hist (4)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1793677554615','148.224.32.8')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1793677554615','148.224.32.8')">🗑️</button>
-      </div>
-      <div id="hist-148_224_32_8" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 187.243.48.132 (1) <span id="live-1793381616466"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="187.243.48.132" onclick="toggleIP('187.243.48.132')"></button>
-      </div>
-      <div class="info">
-        📅 30/10/2026, 11:33:36 a.m.<br>
-        <b>📱 Celular iPhone</b> - 🌐 Otro<br>
-        📱 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605<br>
-        🔋 N/A | 📶 N/A | 🎯 14.155507902062334m<br>
-        📍 <span id="lat-1793381616466">21.154268752238934</span>, <span id="lng-1793381616466">-100.93079867539299</span><br>
-        <span id="ciudad-1793381616466" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1793381616466" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(386px, -240px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(642px, -240px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(386px, 16px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(642px, 16px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(130px, -240px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(898px, -240px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(130px, 16px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(898px, 16px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-126px, -240px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1154px, -240px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-126px, 16px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1154px, 16px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84245e+06px, 3.68978e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1793381616466" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1793381616466')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('187.243.48.132')">IP</button>
-        <button class="btn btn-live" id="btnLive-1793381616466">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('187.243.48.132')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1793381616466','187.243.48.132')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1793381616466','187.243.48.132')">🗑️</button>
-      </div>
-      <div id="hist-187_243_48_132" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 189.148.216.127 (1) <span id="live-1793158330376"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="189.148.216.127" onclick="toggleIP('189.148.216.127')"></button>
-      </div>
-      <div class="info">
-        📅 27/10/2026, 9:32:10 p.m.<br>
-        <b>📱 Celular Android</b> - 🌐 Chrome<br>
-        📱 Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gec<br>
-        🔋 59% | 📶 4g | 🎯 2000m<br>
-        📍 <span id="lat-1793158330376">16.774774774774773</span>, <span id="lng-1793158330376">-93.11553046231293</span><br>
-        <span id="ciudad-1793158330376" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1793158330376" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7907&amp;y=14834&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(293px, -147px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7908&amp;y=14834&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(549px, -147px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7907&amp;y=14835&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(293px, 109px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7908&amp;y=14835&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(549px, 109px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7906&amp;y=14834&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(37px, -147px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7909&amp;y=14834&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(805px, -147px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7906&amp;y=14835&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(37px, 109px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7909&amp;y=14835&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(805px, 109px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7905&amp;y=14834&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-219px, -147px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7910&amp;y=14834&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1061px, -147px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7905&amp;y=14835&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-219px, 109px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7910&amp;y=14835&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1061px, 109px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(2.02455e+06px, 3.79772e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1793158330376" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1793158330376')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('189.148.216.127')">IP</button>
-        <button class="btn btn-live" id="btnLive-1793158330376">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('189.148.216.127')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1793158330376','189.148.216.127')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1793158330376','189.148.216.127')">🗑️</button>
-      </div>
-      <div id="hist-189_148_216_127" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 148.224.32.27 (1) <span id="live-1793130240924"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="148.224.32.27" onclick="toggleIP('148.224.32.27')"></button>
-      </div>
-      <div class="info">
-        📅 27/10/2026, 1:44:00 p.m.<br>
-        <b>📱 Celular Android</b> - 🌐 N/A<br>
-        📱 Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gec<br>
-        🔋 N/A | 📶 N/A | 🎯 20m<br>
-        📍 <span id="lat-1793130240924">21.1613113</span>, <span id="lng-1793130240924">-100.9340218</span><br>
-        <span id="ciudad-1793130240924" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1793130240924" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(461px, -64px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(717px, -64px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(205px, -64px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(973px, -64px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-51px, -64px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1229px, -64px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84237e+06px, 3.6896e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1793130240924" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1793130240924')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('148.224.32.27')">IP</button>
-        <button class="btn btn-live" id="btnLive-1793130240924">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('148.224.32.27')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1793130240924','148.224.32.27')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1793130240924','148.224.32.27')">🗑️</button>
-      </div>
-      <div id="hist-148_224_32_27" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 187.243.52.37 (1) <span id="live-1792904066520"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="187.243.52.37" onclick="toggleIP('187.243.52.37')"></button>
-      </div>
-      <div class="info">
-        📅 24/10/2026, 10:54:26 p.m.<br>
-        <b>📱 Celular Android</b> - 🌐 Chrome<br>
-        📱 Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gec<br>
-        🔋 23% | 📶 4g | 🎯 13.239999771118164m<br>
-        📍 <span id="lat-1792904066520">21.1425531</span>, <span id="lng-1792904066520">-100.9331226</span><br>
-        <span id="ciudad-1792904066520" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1792904066520" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(440px, -21px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(696px, -21px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(184px, -21px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(952px, -21px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-72px, -21px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14414&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1208px, -21px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84239e+06px, 3.69007e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1792904066520" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1792904066520')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('187.243.52.37')">IP</button>
-        <button class="btn btn-live" id="btnLive-1792904066520">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('187.243.52.37')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1792904066520','187.243.52.37')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1792904066520','187.243.52.37')">🗑️</button>
-      </div>
-      <div id="hist-187_243_52_37" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 177.240.15.154 (1) <span id="live-1792901370757"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="177.240.15.154" onclick="toggleIP('177.240.15.154')"></button>
-      </div>
-      <div class="info">
-        📅 24/10/2026, 10:09:30 p.m.<br>
-        <b>📱 Celular Android</b> - 🌐 Chrome<br>
-        📱 Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gec<br>
-        🔋 84% | 📶 4g | 🎯 15.220000267028809m<br>
-        📍 <span id="lat-1792901370757">21.3444734</span>, <span id="lng-1792901370757">-101.0621962</span><br>
-        <span id="ciudad-1792901370757" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1792901370757" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7184&amp;y=14394&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(375px, -93px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7185&amp;y=14394&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(631px, -93px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7183&amp;y=14394&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(119px, -93px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7186&amp;y=14394&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(887px, -93px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7182&amp;y=14394&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-137px, -93px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7187&amp;y=14394&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1143px, -93px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(655px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(655px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.83938e+06px, 3.68502e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1792901370757" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1792901370757')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('177.240.15.154')">IP</button>
-        <button class="btn btn-live" id="btnLive-1792901370757">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('177.240.15.154')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1792901370757','177.240.15.154')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1792901370757','177.240.15.154')">🗑️</button>
-      </div>
-      <div id="hist-177_240_15_154" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 187.243.52.60 (1) <span id="live-1792871962611"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="187.243.52.60" onclick="toggleIP('187.243.52.60')"></button>
-      </div>
-      <div class="info">
-        📅 24/10/2026, 1:59:22 p.m.<br>
-        <b>📱 Celular Android</b> - 🌐 N/A<br>
-        📱 Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gec<br>
-        🔋 N/A | 📶 N/A | 🎯 2000m<br>
-        📍 <span id="lat-1792871962611">21.153153153153152</span>, <span id="lng-1792871962611">-100.94596771189589</span><br>
-        <span id="ciudad-1792871962611" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1792871962611" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(483px, -12px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(739px, -12px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(227px, -12px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(995px, -12px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7193&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-29px, -12px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1251px, -12px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(655px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(655px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84209e+06px, 3.68981e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1792871962611" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1792871962611')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('187.243.52.60')">IP</button>
-        <button class="btn btn-live" id="btnLive-1792871962611">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('187.243.52.60')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1792871962611','187.243.52.60')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1792871962611','187.243.52.60')">🗑️</button>
-      </div>
-      <div id="hist-187_243_52_60" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 187.189.67.6 (1) <span id="live-1792776021764"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="187.189.67.6" onclick="toggleIP('187.189.67.6')"></button>
-      </div>
-      <div class="info">
-        📅 10/23/2026, 11:20:21 AM<br>
-        <b>📱 Celular Android</b> - 🌐 N/A<br>
-        📱 Mozilla/5.0 (Linux; Android 8.0) AppleWebKit/537.36 (KHTML, like Gecko<br>
-        🔋 N/A | 📶 N/A | 🎯 1000m<br>
-        📍 <span id="lat-1792776021764">19.4333</span>, <span id="lng-1792776021764">-99.1333</span><br>
-        <span id="ciudad-1792776021764" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1792776021764" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7360&amp;y=14579&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(485px, -246px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7361&amp;y=14579&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(741px, -246px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7360&amp;y=14580&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(485px, 10px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7361&amp;y=14580&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(741px, 10px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7359&amp;y=14579&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(229px, -246px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7362&amp;y=14579&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(997px, -246px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7359&amp;y=14580&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(229px, 10px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7362&amp;y=14580&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(997px, 10px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7358&amp;y=14579&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-27px, -246px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7363&amp;y=14579&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1253px, -246px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7358&amp;y=14580&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-27px, 10px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7363&amp;y=14580&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1253px, 10px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.88433e+06px, 3.73253e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1792776021764" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1792776021764')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('187.189.67.6')">IP</button>
-        <button class="btn btn-live" id="btnLive-1792776021764">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('187.189.67.6')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1792776021764','187.189.67.6')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1792776021764','187.189.67.6')">🗑️</button>
-      </div>
-      <div id="hist-187_189_67_6" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 201.174.126.232 (1) <span id="live-201_174_126_232_live"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="201.174.126.232" onclick="toggleIP('201.174.126.232')"></button>
-      </div>
-      <div class="info">
-        📅 10/23/2026, 11:20:00 AM<br>
-        <b>📱 Celular Android</b> - 🌐 N/A<br>
-        📱 Mozilla/5.0 (Linux; Android 16; SM-A276U1 Build/BP4A.251205.006; wv) A<br>
-        🔋 N/A | 📶 N/A | 🎯 1000m<br>
-        📍 <span id="lat-201_174_126_232_live">19.4333</span>, <span id="lng-201_174_126_232_live">-99.1333</span><br>
-        <span id="ciudad-201_174_126_232_live" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-201_174_126_232_live" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7360&amp;y=14579&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(485px, -246px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7361&amp;y=14579&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(741px, -246px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7360&amp;y=14580&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(485px, 10px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7361&amp;y=14580&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(741px, 10px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7359&amp;y=14579&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(229px, -246px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7362&amp;y=14579&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(997px, -246px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7359&amp;y=14580&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(229px, 10px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7362&amp;y=14580&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(997px, 10px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7358&amp;y=14579&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-27px, -246px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7363&amp;y=14579&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1253px, -246px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7358&amp;y=14580&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-27px, 10px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7363&amp;y=14580&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1253px, 10px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.88433e+06px, 3.73253e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-201_174_126_232_live" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('201_174_126_232_live')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('201.174.126.232')">IP</button>
-        <button class="btn btn-live" id="btnLive-201_174_126_232_live">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('201.174.126.232')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('201_174_126_232_live','201.174.126.232')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('201_174_126_232_live','201.174.126.232')">🗑️</button>
-      </div>
-      <div id="hist-201_174_126_232" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 200.68.185.52 (1) <span id="live-1792775993348"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="200.68.185.52" onclick="toggleIP('200.68.185.52')"></button>
-      </div>
-      <div class="info">
-        📅 23/10/2026, 11:19:53 a.m.<br>
-        <b>📱 Celular Android</b> - 🌐 Chrome<br>
-        📱 Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gec<br>
-        🔋 72% | 📶 4g | 🎯 16.02199935913086m<br>
-        📍 <span id="lat-1792775993348">21.1598253</span>, <span id="lng-1792775993348">-100.9117243</span><br>
-        <span id="ciudad-1792775993348" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1792775993348" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(453px, -101px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(709px, -101px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(197px, -101px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7200&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(965px, -101px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-59px, -101px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7201&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1221px, -101px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(655px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(655px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84289e+06px, 3.68964e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1792775993348" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1792775993348')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('200.68.185.52')">IP</button>
-        <button class="btn btn-live" id="btnLive-1792775993348">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('200.68.185.52')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1792775993348','200.68.185.52')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1792775993348','200.68.185.52')">🗑️</button>
-      </div>
-      <div id="hist-200_68_185_52" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 189.169.47.53 (1) <span id="live-1792717370993"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="189.169.47.53" onclick="toggleIP('189.169.47.53')"></button>
-      </div>
-      <div class="info">
-        📅 22/10/2026, 7:02:50 p.m.<br>
-        <b>📱 Celular iPhone</b> - 🌐 N/A<br>
-        📱 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605<br>
-        🔋 N/A | 📶 N/A | 🎯 38.79964594577649m<br>
-        📍 <span id="lat-1792717370993">21.155029484665313</span>, <span id="lng-1792717370993">-100.92570589384397</span><br>
-        <span id="ciudad-1792717370993" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1792717370993" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(523px, -221px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(523px, 35px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(267px, -221px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(779px, -221px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(267px, 35px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(779px, 35px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(11px, -221px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1035px, -221px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(11px, 35px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1035px, 35px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-245px, -221px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7200&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1291px, -221px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-245px, 35px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7200&amp;y=14413&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1291px, 35px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84256e+06px, 3.68976e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1792717370993" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1792717370993')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('189.169.47.53')">IP</button>
-        <button class="btn btn-live" id="btnLive-1792717370993">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('189.169.47.53')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1792717370993','189.169.47.53')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1792717370993','189.169.47.53')">🗑️</button>
-      </div>
-      <div id="hist-189_169_47_53" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 38.172.204.231 (1) <span id="live-1792680997937"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="38.172.204.231" onclick="toggleIP('38.172.204.231')"></button>
-      </div>
-      <div class="info">
-        📅 22/10/2026, 8:56:37 a.m.<br>
-        <b>📱 Celular iPhone</b> - 🌐 Otro<br>
-        📱 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605<br>
-        🔋 N/A | 📶 N/A | 🎯 13.995014000000001m<br>
-        📍 <span id="lat-1792680997937">21.217397637838875</span>, <span id="lng-1792680997937">-100.81578262971772</span><br>
-        <span id="ciudad-1792680997937" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1792680997937" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7207&amp;y=14406&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(522px, -199px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7207&amp;y=14407&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(522px, 57px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7206&amp;y=14406&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(266px, -199px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7208&amp;y=14406&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(778px, -199px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7206&amp;y=14407&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(266px, 57px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7208&amp;y=14407&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(778px, 57px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7205&amp;y=14406&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(10px, -199px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7209&amp;y=14406&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1034px, -199px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7205&amp;y=14407&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(10px, 57px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7209&amp;y=14407&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1034px, 57px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7204&amp;y=14406&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-246px, -199px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7210&amp;y=14406&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1290px, -199px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7204&amp;y=14407&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-246px, 57px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7210&amp;y=14407&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1290px, 57px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84513e+06px, 3.6882e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1792680997937" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1792680997937')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('38.172.204.231')">IP</button>
-        <button class="btn btn-live" id="btnLive-1792680997937">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('38.172.204.231')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1792680997937','38.172.204.231')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1792680997937','38.172.204.231')">🗑️</button>
-      </div>
-      <div id="hist-38_172_204_231" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 187.243.48.71 (1) <span id="live-1792553167514"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="187.243.48.71" onclick="toggleIP('187.243.48.71')"></button>
-      </div>
-      <div class="info">
-        📅 20/10/2026, 9:26:07 p.m.<br>
-        <b>📱 Celular Android</b> - 🌐 Chrome<br>
-        📱 Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gec<br>
-        🔋 38% | 📶 4g | 🎯 21.229000091552734m<br>
-        📍 <span id="lat-1792553167514">21.1250133</span>, <span id="lng-1792553167514">-100.93614</span><br>
-        <span id="ciudad-1792553167514" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1792553167514" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14415&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(510px, -203px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14415&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(766px, -203px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14416&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(510px, 53px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14416&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(766px, 53px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14415&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(254px, -203px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14415&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1022px, -203px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14416&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(254px, 53px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14416&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1022px, 53px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14415&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-2px, -203px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14415&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1278px, -203px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14416&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-2px, 53px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14416&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1278px, 53px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(655px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(655px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84232e+06px, 3.69051e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1792553167514" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1792553167514')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('187.243.48.71')">IP</button>
-        <button class="btn btn-live" id="btnLive-1792553167514">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('187.243.48.71')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1792553167514','187.243.48.71')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1792553167514','187.243.48.71')">🗑️</button>
-      </div>
-      <div id="hist-187_243_48_71" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 187.243.48.31 (1) <span id="live-1792170744163"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="187.243.48.31" onclick="toggleIP('187.243.48.31')"></button>
-      </div>
-      <div class="info">
-        📅 16/10/2026, 11:12:24 a.m.<br>
-        <b>📱 Celular iPhone</b> - 🌐 Otro<br>
-        📱 Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605<br>
-        🔋 N/A | 📶 N/A | 🎯 17.635211688046937m<br>
-        📍 <span id="lat-1792170744163">21.168104392221572</span>, <span id="lng-1792170744163">-100.93573224842969</span><br>
-        <span id="ciudad-1792170744163" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-1792170744163" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(501px, -151px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(757px, -151px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(501px, 105px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(757px, 105px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(245px, -151px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1013px, -151px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(245px, 105px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1013px, 105px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-11px, -151px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14411&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1269px, -151px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-11px, 105px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14412&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1269px, 105px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84233e+06px, 3.68943e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-1792170744163" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('1792170744163')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('187.243.48.31')">IP</button>
-        <button class="btn btn-live" id="btnLive-1792170744163">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('187.243.48.31')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('1792170744163','187.243.48.31')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('1792170744163','187.243.48.31')">🗑️</button>
-      </div>
-      <div id="hist-187_243_48_31" class="historial" style="display:none;"></div>
-    </div><div class="card">
-      <div class="top">
-        <span class="ip">IP: 170.239.151.109 (1) <span id="live-170_239_151_109_live"><span class="live-dot"></span> VIVO</span></span>
-        <button class="toggle on" data-ip="170.239.151.109" onclick="toggleIP('170.239.151.109')"></button>
-      </div>
-      <div class="info">
-        📅 15/10/2026, 20:54:26<br>
-        <b>📱 Celular Android</b> - 🌐 N/A<br>
-        📱 Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gec<br>
-        🔋 N/A | 📶 N/A | 🎯 68.4000015258789m<br>
-        📍 <span id="lat-170_239_151_109_live">21.1312515</span>, <span id="lng-170_239_151_109_live">-100.933981</span><br>
-        <span id="ciudad-170_239_151_109_live" class="ciudad">🏙️ Dolores Hidalgo</span>
-      </div>
-      <div id="map-170_239_151_109_live" class="map leaflet-container leaflet-touch leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 20; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7196&amp;y=14415&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(460px, -47px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7197&amp;y=14415&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(716px, -47px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7195&amp;y=14415&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(204px, -47px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7198&amp;y=14415&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(972px, -47px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7194&amp;y=14415&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-52px, -47px, 0px); opacity: 1;"><img alt="" src="./Ubicaciones - Kigo_files/lyrs=m&amp;x=7199&amp;y=14415&amp;z=15" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(1228px, -47px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"><svg pointer-events="none" class="leaflet-zoom-animated" width="1573" height="156" viewBox="-131 -13 1573 156" style="transform: translate3d(-131px, -13px, 0px);"><g><path class="leaflet-interactive" stroke="#22c55e" stroke-opacity="0.8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0 0"></path></g></svg></div><div class="leaflet-pane leaflet-shadow-pane"><img src="./Ubicaciones - Kigo_files/marker-shadow.png" class="leaflet-marker-shadow leaflet-zoom-animated" alt="" style="margin-left: -12px; margin-top: -41px; width: 41px; height: 41px; transform: translate3d(656px, 65px, 0px);"></div><div class="leaflet-pane leaflet-marker-pane"><img src="./Ubicaciones - Kigo_files/marker-icon.png" class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive leaflet-marker-draggable" alt="Marker" tabindex="0" role="button" style="margin-left: -12px; margin-top: -41px; width: 25px; height: 41px; transform: translate3d(656px, 65px, 0px); z-index: 65;"></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(1.84237e+06px, 3.69035e+06px, 0px) scale(16384);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a></div></div></div></div>
-      <div id="ruta-170_239_151_109_live" class="ruta-info" style="display: block;">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
-      <div class="btns">
-        <button class="btn btn-map" onclick="abrirMaps('170_239_151_109_live')">Maps</button>
-        <button class="btn btn-copy" onclick="copiarIP('170.239.151.109')">IP</button>
-        <button class="btn btn-live" id="btnLive-170_239_151_109_live">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('170.239.151.109')">Hist (1)</button>
-        <button class="btn btn-ws" onclick="compartirWS('170_239_151_109_live','170.239.151.109')">↗ Compartir</button>
-        <button class="btn btn-del" onclick="eliminarIP('170_239_151_109_live','170.239.151.109')">🗑️</button>
-      </div>
-      <div id="hist-170_239_151_109" class="historial" style="display:none;"></div>
-    </div></div>
+
+<div class="layout">
+  <!-- IZQUIERDA: LISTADO IP SIN DUPLICAR -->
+  <div class="col-izq">
+    <div class="col-titulo"><span>📍 LISTADO IP</span><span id="totalIps">0</span></div>
+    <div id="listaIzq"></div>
+  </div>
+
+  <!-- MEDIO: IP SELECCIONADA + MAPA + DETALLE -->
+  <div class="col-medio">
+    <div id="contenedor"></div>
+  </div>
+
+  <!-- DERECHA: ESTADISTICA -->
+  <div class="col-der">
+    <div class="col-titulo"><span>📊 ESTADÍSTICA</span><span>INGRESOS</span></div>
+    <div id="listaStats"></div>
+    <div id="totalGeneral" style="margin-top:10px;background:#111;color:#fff;border-radius:10px;padding:10px;text-align:center;font-size:12px;font-weight:900;"></div>
+  </div>
+</div>
+
 <script>
 const firebaseConfig={apiKey:"AIzaSyDjxi5qxVVbC7lufDPdBWRUzkiSZ2o9gnE",authDomain:"kigo-transporte.firebaseapp.com",databaseURL:"https://kigo-transporte-default-rtdb.firebaseio.com",projectId:"kigo-transporte"};
 firebase.initializeApp(firebaseConfig);const db=firebase.database();
 let liveIntervals={}, mapas={}, marcadores={}, estadosIP={}, rutas={}, polylines={};
+let ipsAgrupadas=[], ipSeleccionada=null, conteoGlobal={};
 
 function detectarDispositivo(ua, plataforma){
   ua=ua||''; plataforma=plataforma||'';
@@ -707,7 +111,6 @@ function detectarDispositivo(ua, plataforma){
   return tipo;
 }
 
-// OBTENER CIUDAD AUTOMATICA
 async function obtenerCiudad(lat,lng){
   try{
     let r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=10&addressdetails=1`);
@@ -722,39 +125,82 @@ async function obtenerCiudad(lat,lng){
   }catch(e){ return "Dolores Hidalgo"; }
 }
 
-db.ref('ips_config').on('value',(snap)=>{
-  estadosIP=snap.val()||{};
-  document.querySelectorAll('.toggle').forEach(btn=>{
-    let ip=btn.dataset.ip;
-    let ipKey=ip.replace(/\./g,'_');
-    let estado=estadosIP[ipKey]?estadosIP[ipKey].estado:'on';
-    btn.className='toggle '+estado;
-  });
-});
+function seleccionarIP(ip){
+  ipSeleccionada = ip;
+  renderIzquierda();
+  renderStats();
+  renderCentro();
+}
 
-db.ref('ubicaciones').on('value', async(snap)=>{
-  let data=snap.val(); let cont=document.getElementById('contenedor');
-  if(!data){cont.innerHTML="Sin ubicaciones";return;}
-  let entries=Object.entries(data).sort((a,b)=>b[1].timestamp-a[1].timestamp);
-  let conteoIP={}; entries.forEach(([k,v])=>{conteoIP[v.ip]=(conteoIP[v.ip]||0)+1;});
-  cont.innerHTML="";
-  for(let [key,val] of entries){
-    let ipKey=val.ip.replace(/\./g,'_');
-    let estado=estadosIP[ipKey]?estadosIP[ipKey].estado:'on';
-    let tipoDisp=detectarDispositivo(val.dispositivo, val.plataforma);
-    let div=document.createElement('div'); div.className='card';
-    div.innerHTML=`
+function renderIzquierda(){
+  let div = document.getElementById('listaIzq');
+  document.getElementById('totalIps').innerText = ipsAgrupadas.length;
+  if(!ipsAgrupadas.length){ div.innerHTML='<div class="empty">Sin ubicaciones</div>'; return; }
+  div.innerHTML = ipsAgrupadas.map(g=>{
+    let activa = g.ip===ipSeleccionada ? 'active' : '';
+    return `<button class="ip-item ${activa}" onclick="seleccionarIP('${g.ip}')">
+      <span class="ip-nombre">📍 ${g.ip}</span>
+      <span class="ip-fecha">${g.ultimo.fechaHora||''}</span>
+      <span class="ip-badge">${g.total} ingresos</span>
+    </button>`;
+  }).join('');
+}
+
+function renderStats(){
+  let div = document.getElementById('listaStats');
+  let ordenadas = [...ipsAgrupadas].sort((a,b)=>b.total-a.total);
+  let total = ipsAgrupadas.reduce((s,g)=>s+g.total,0);
+  document.getElementById('totalGeneral').innerText = 'Total ingresos: '+total;
+  if(!ordenadas.length){ div.innerHTML='<div class="empty">Sin datos</div>'; return; }
+  div.innerHTML = ordenadas.map(g=>{
+    let activa = g.ip===ipSeleccionada ? 'active' : '';
+    return `<div class="stats-row ${activa}" onclick="seleccionarIP('${g.ip}')">
+      <span class="stats-ip">${g.ip}</span>
+      <span class="stats-count">${g.total}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderCentro(){
+  let cont = document.getElementById('contenedor');
+  if(!ipSeleccionada || !ipsAgrupadas.length){ cont.innerHTML='<div class="card empty">👈 Selecciona una IP del lado izquierdo</div>'; return; }
+  let g = ipsAgrupadas.find(x=>x.ip===ipSeleccionada);
+  if(!g){ cont.innerHTML='<div class="card empty">IP no encontrada</div>'; return; }
+  let val = g.ultimo; let key = g.key;
+  let ipKey = val.ip.replace(/\./g,'_');
+  let estado = estadosIP[ipKey]?estadosIP[ipKey].estado:'on';
+  let bloqueada = estado==='off';
+  let tipoDisp = detectarDispositivo(val.dispositivo, val.plataforma);
+
+  // Limpiar intervalos viejos de otras IP
+  Object.keys(liveIntervals).forEach(k=>{ if(k!==key){ clearInterval(liveIntervals[k]); delete liveIntervals[k]; } });
+
+  cont.innerHTML = `
+    <div class="card">
       <div class="top">
-        <span class="ip">IP: ${val.ip} (${conteoIP[val.ip]}) <span id="live-${key}"><span class="live-dot"></span> VIVO</span></span>
+        <span class="ip">IP: ${val.ip} (${g.total}) <span id="live-${key}"><span class="live-dot"></span> VIVO</span></span>
         <button class="toggle ${estado}" data-ip="${val.ip}" onclick="toggleIP('${val.ip}')"></button>
       </div>
       <div class="info">
         📅 ${val.fechaHora||''}<br>
         <b>📱 ${tipoDisp}</b> - 🌐 ${val.navegador||'N/A'}<br>
-        📱 ${val.dispositivo?val.dispositivo.substring(0,70):'N/A'}<br>
-        🔋 ${val.bateria||'N/A'} | 📶 ${val.conexion||'N/A'} | 🎯 ${val.accuracy||'N/A'}<br>
         📍 <span id="lat-${key}">${val.lat}</span>, <span id="lng-${key}">${val.lng}</span><br>
         <span id="ciudad-${key}" class="ciudad">📍 Detectando ciudad...</span>
+      </div>
+      <button class="btn btn-copy" style="margin-top:8px;width:100%" onclick="toggleDetalle('${key}')">👁️ Ver toda la información ▼</button>
+      <div id="detalle-${key}" class="detalle-extra">
+        📅 <b>Fecha:</b> ${val.fechaHora||'N/A'}<br>
+        📱 <b>Tipo:</b> ${tipoDisp}<br>
+        🌐 <b>Por donde ingresó / Navegador:</b> ${val.navegador||'N/A'}<br>
+        💻 <b>Dispositivo / User Agent:</b> ${val.dispositivo||'N/A'}<br>
+        🖥️ <b>Plataforma:</b> ${val.plataforma||'N/A'}<br>
+        🔋 <b>Batería:</b> ${val.bateria||'N/A'}<br>
+        📶 <b>Wi-Fi / Conexión:</b> ${val.conexion||'N/A'}<br>
+        🎯 <b>Precisión:</b> ${val.accuracy||'N/A'}<br>
+        📍 <b>Latitud:</b> ${val.lat}<br>
+        📍 <b>Longitud:</b> ${val.lng}<br>
+        🏙️ <b>Ciudad:</b> <span id="ciudad-detalle-${key}">Detectando...</span><br>
+        🕒 <b>Timestamp:</b> ${val.timestamp||''}
       </div>
       <div id="map-${key}" class="map"></div>
       <div id="ruta-${key}" class="ruta-info">🟢 En vivo - Rappi style - moviéndose en tiempo real</div>
@@ -762,40 +208,84 @@ db.ref('ubicaciones').on('value', async(snap)=>{
         <button class="btn btn-map" onclick="abrirMaps('${key}')">Maps</button>
         <button class="btn btn-copy" onclick="copiarIP('${val.ip}')">IP</button>
         <button class="btn btn-live" id="btnLive-${key}">🟢 VIVO ON</button>
-        <button class="btn btn-copy" onclick="verHistorial('${val.ip}')">Hist (${conteoIP[val.ip]})</button>
+        <button class="btn btn-copy" onclick="verHistorial('${val.ip}')">Hist (${g.total})</button>
         <button class="btn btn-ws" onclick="compartirWS('${key}','${val.ip}')">↗ Compartir</button>
         <button class="btn btn-del" onclick="eliminarIP('${key}','${val.ip}')">🗑️</button>
       </div>
       <div id="hist-${ipKey}" class="historial" style="display:none;"></div>
-    `;
-    cont.appendChild(div);
+      <div class="footer-ip">
+        <span class="total-txt">Total de ingresos: ${g.total} veces</span>
+        ${bloqueada
+          ? `<button class="btn-bloquear desbloquear" onclick="toggleIP('${val.ip}')">✅ Desbloquear IP</button>`
+          : `<button class="btn-bloquear bloquear" onclick="toggleIP('${val.ip}')">🚫 Bloquear IP</button>`}
+      </div>
+    </div>
+  `;
 
-    // Ciudad automática
-    obtenerCiudad(val.lat, val.lng).then(ciudad=>{
-      let el = document.getElementById('ciudad-'+key);
-      if(el) el.innerText = `🏙️ ${ciudad}`;
-    });
+  obtenerCiudad(val.lat, val.lng).then(ciudad=>{
+    let el = document.getElementById('ciudad-'+key);
+    if(el) el.innerText = `🏙️ ${ciudad}`;
+    let el2 = document.getElementById('ciudad-detalle-'+key);
+    if(el2) el2.innerText = ciudad;
+  });
 
-    setTimeout(()=>{
-      if(document.getElementById('map-'+key)){
-        let map=L.map('map-'+key,{zoomControl:false}).setView([val.lat,val.lng],15);
-        L.tileLayer('http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',{
-          maxZoom: 20,
-          subdomains:['mt0','mt1','mt2','mt3']
-        }).addTo(map);
-        let marker=L.marker([val.lat,val.lng],{draggable:true}).addTo(map);
-        mapas[key]=map; marcadores[key]=marker;
-        rutas[key]=[[val.lat,val.lng]];
-        polylines[key]=L.polyline(rutas[key],{color:'#22c55e',weight:4,opacity:0.8}).addTo(map);
-        marker.on('dragend', async(e)=>{
-          let pos=e.target.getLatLng();
-          if(confirm('¿Actualizar?')){ await db.ref('ubicaciones/'+key).update({lat:pos.lat,lng:pos.lng}); }
-        });
-        // AUTO VIVO PRENDIDO SIN CLICK - TIPO RAPPI
-        autoVivoON(val.ip, key);
-      }
-    },150);
+  setTimeout(()=>{
+    if(document.getElementById('map-'+key)){
+      let map=L.map('map-'+key,{zoomControl:false}).setView([val.lat,val.lng],15);
+      L.tileLayer('http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',{maxZoom:20,subdomains:['mt0','mt1','mt2','mt3']}).addTo(map);
+      let marker=L.marker([val.lat,val.lng],{draggable:true}).addTo(map);
+      mapas[key]=map; marcadores[key]=marker;
+      rutas[key]=[[val.lat,val.lng]];
+      polylines[key]=L.polyline(rutas[key],{color:'#22c55e',weight:4,opacity:0.8}).addTo(map);
+      marker.on('dragend', async(e)=>{
+        let pos=e.target.getLatLng();
+        if(confirm('¿Actualizar?')){ await db.ref('ubicaciones/'+key).update({lat:pos.lat,lng:pos.lng}); }
+      });
+      autoVivoON(val.ip, key);
+    }
+  },150);
+}
+
+function toggleDetalle(key){
+  let d=document.getElementById('detalle-'+key);
+  if(!d) return;
+  d.style.display = d.style.display==='block' ? 'none' : 'block';
+}
+
+db.ref('ips_config').on('value',(snap)=>{
+  estadosIP=snap.val()||{};
+  if(ipSeleccionada) renderCentro();
+});
+
+db.ref('ubicaciones').on('value', async(snap)=>{
+  let data=snap.val();
+  let cont=document.getElementById('contenedor');
+  if(!data){
+    ipsAgrupadas=[]; ipSeleccionada=null;
+    document.getElementById('listaIzq').innerHTML="Sin ubicaciones";
+    document.getElementById('listaStats').innerHTML="Sin datos";
+    cont.innerHTML="Sin ubicaciones"; return;
   }
+  let entries=Object.entries(data).sort((a,b)=>b[1].timestamp-a[1].timestamp);
+  conteoGlobal={};
+  entries.forEach(([k,v])=>{ conteoGlobal[v.ip]=(conteoGlobal[v.ip]||0)+1; });
+
+  // AGRUPAR POR IP - 1 SOLA VEZ POR IP, LA MAS RECIENTE ARRIBA
+  let mapaAgrupado={};
+  for(let [key,val] of entries){
+    if(!mapaAgrupado[val.ip]){
+      mapaAgrupado[val.ip]={ip:val.ip, key:key, ultimo:val, total:conteoGlobal[val.ip]};
+    }
+  }
+  ipsAgrupadas = Object.values(mapaAgrupado).sort((a,b)=>b.ultimo.timestamp-a.ultimo.timestamp);
+
+  // Si no hay seleccionada, seleccionar la primera (la más reciente)
+  if(!ipSeleccionada || !ipsAgrupadas.find(x=>x.ip===ipSeleccionada)){
+    ipSeleccionada = ipsAgrupadas[0] ? ipsAgrupadas[0].ip : null;
+  }
+  renderIzquierda();
+  renderStats();
+  renderCentro();
 });
 
 function autoVivoON(ip, key){
@@ -803,8 +293,6 @@ function autoVivoON(ip, key){
   let rutaInfo=document.getElementById('ruta-'+key);
   if(rutaInfo) rutaInfo.style.display='block';
   if(!rutas[key]) rutas[key]=[];
-
-  // También escucha el nodo _live directo (más rápido)
   let ipKeyLive = ip.replace(/\./g,'_')+'_live';
   db.ref('ubicaciones/'+ipKeyLive).on('value', snap=>{
     let data = snap.val();
@@ -820,7 +308,6 @@ function autoVivoON(ip, key){
       rutas[key].push([lat,lng]);
       if(polylines[key]) polylines[key].setLatLngs(rutas[key]);
     }
-    // Actualizar ciudad si se movió mucho
     if(rutas[key].length % 10 === 0){
       obtenerCiudad(lat,lng).then(ciudad=>{
         let el = document.getElementById('ciudad-'+key);
@@ -828,7 +315,6 @@ function autoVivoON(ip, key){
       });
     }
   });
-
   liveIntervals[key]=setInterval(async()=>{
     let snap=await db.ref('ubicaciones').orderByChild('ip').equalTo(ip).once('value');
     let vals=snap.val();if(!vals)return;
@@ -849,10 +335,27 @@ function autoVivoON(ip, key){
   },3000);
 }
 
-async function toggleIP(ip){let ipKey=ip.replace(/\./g,'_');let actual=estadosIP[ipKey]?estadosIP[ipKey].estado:'on';let nuevo=actual==='on'?'off':'on';document.querySelectorAll(`.toggle[data-ip="${ip}"]`).forEach(b=>{b.className='toggle '+nuevo;});estadosIP[ipKey]={estado:nuevo,ip:ip};await db.ref('ips_config/'+ipKey).set({estado:nuevo,ip:ip,fecha:new Date().toLocaleString()});}
+async function toggleIP(ip){
+  let ipKey=ip.replace(/\./g,'_');
+  let actual=estadosIP[ipKey]?estadosIP[ipKey].estado:'on';
+  let nuevo=actual==='on'?'off':'on';
+  document.querySelectorAll(`.toggle[data-ip="${ip}"]`).forEach(b=>{b.className='toggle '+nuevo;});
+  estadosIP[ipKey]={estado:nuevo,ip:ip};
+  await db.ref('ips_config/'+ipKey).set({estado:nuevo,ip:ip,fecha:new Date().toLocaleString()});
+  renderCentro();
+}
 function abrirMaps(key){let lat=document.getElementById('lat-'+key).innerText;let lng=document.getElementById('lng-'+key).innerText;window.open(`https://www.google.com/maps?q=${lat},${lng}`,'_blank');}
 function copiarIP(ip){navigator.clipboard.writeText(ip);}
-async function verHistorial(ip){let ipKey=ip.replace(/\./g,'_');let div=document.getElementById('hist-'+ipKey);if(div.style.display==='block'){div.style.display='none';return;}let snap=await db.ref('ubicaciones_historial/'+ipKey).once('value');let d=snap.val();if(!d){div.innerHTML='Sin historial';}else{let html='';Object.values(d).sort((a,b)=>b.timestamp-a.timestamp).forEach(v=>{html+=`📍 ${v.fechaHora||''} - ${v.lat}, ${v.lng}<br>`;});div.innerHTML=html;}div.style.display='block';}
+async function verHistorial(ip){
+  let ipKey=ip.replace(/\./g,'_');
+  let div=document.getElementById('hist-'+ipKey);
+  if(div.style.display==='block'){div.style.display='none';return;}
+  let snap=await db.ref('ubicaciones_historial/'+ipKey).once('value');
+  let d=snap.val();
+  if(!d){div.innerHTML='Sin historial';}
+  else{let html='';Object.values(d).sort((a,b)=>b.timestamp-a.timestamp).forEach(v=>{html+=`📍 ${v.fechaHora||''} - ${v.lat}, ${v.lng}<br>`;});div.innerHTML=html;}
+  div.style.display='block';
+}
 function compartirWS(key,ip){
   let lat=document.getElementById('lat-'+key).innerText;
   let lng=document.getElementById('lng-'+key).innerText;
@@ -865,6 +368,4 @@ async function eliminarIP(key,ip){
   await db.ref('ubicaciones/'+key).remove();
 }
 </script>
-
-
 </body></html>
