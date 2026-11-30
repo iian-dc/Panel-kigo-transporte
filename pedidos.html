@@ -8,50 +8,53 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8fafc;font-family:Inter,system-ui}
 .header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #eee;padding:14px 18px;display:flex;align-items:center;gap:12px}
-.btn-back{width:40px;height:40px;min-width:40px;border-radius:12px;background:#FFC100;border:1px solid #FFC100;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:900;color:#fff;font-size:20px}
-.btn-pedido{background:#FFC100;color:#fff;border:1px solid #FFC100;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:6px}
-.header h1{margin:0;font-size:16px;font-weight:900}
-.header p{margin:0;font-size:11px;color:#888}
+.btn-top{display:flex;align-items:center;gap:10px;background:#FFC100;border:1px solid #FFC100;border-radius:999px;padding:6px 18px 6px 6px;cursor:pointer;color:#fff;font-weight:900;font-size:14px}
+.btn-top .arrow{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center}
+.btn-top .arrow svg{width:26px;height:26px;stroke:#fff;stroke-width:3.5}
 .header-right{margin-left:auto;display:flex;align-items:center;gap:8px}
 .badge-count{background:#111;color:#fff;padding:8px 12px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap}
 .wrap{max-width:900px;margin:0 auto;padding:16px}
 .top-cat{background:#fff;border:1px solid #eee;border-radius:14px;padding:10px;display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
-.cat{padding:8px 14px;border-radius:999px;background:#111;color:#fff;font-size:12px;font-weight:800;border:1px solid #111;white-space:nowrap}
+.cat{padding:8px 14px;border-radius:999px;background:#111;color:#fff;font-size:12px;font-weight:800;border:1px solid #111;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.cat svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2}
 .search{flex:1;min-width:160px;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:999px;font-size:12px;font-weight:600;outline:none}
 .search:focus{border-color:#FFC100}
 .date-filter{padding:9px 10px;border:1.5px solid #e5e7eb;border-radius:999px;font-size:12px;font-weight:600;outline:none}
 .card{background:#fff;border-radius:14px;border:1px solid #eee;padding:14px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
 .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.card-top .fecha{font-size:11px;font-weight:700;color:#666}
+.card-top .fecha{font-size:11px;font-weight:700;color:#666;display:flex;align-items:center;gap:6px}
 .card-top .valor{font-size:16px;font-weight:900;color:#111;white-space:nowrap}
-.line{font-size:12px;color:#333;margin:5px 0;line-height:1.4}
-.line b{color:#111;font-weight:800}
+.line{font-size:12px;color:#333;margin:5px 0;line-height:1.4;display:flex;gap:6px;align-items:flex-start}
+.line b{color:#111;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.line svg{width:15px;height:15px;min-width:15px;stroke:#111;fill:none;stroke-width:2}
 .ip{font-size:10px;font-weight:900;padding:4px 8px;border-radius:999px;display:inline-block;margin-top:6px}
 .ip-activa{background:#DCFCE7;color:#166534}
 .ip-bloqueada{background:#FEE2E2;color:#991B1B}
 .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
-.btn{padding:8px 14px;border-radius:10px;border:1px solid #eee;font-weight:800;font-size:11px;cursor:pointer}
+.btn{padding:8px 14px;border-radius:10px;border:1px solid #eee;font-weight:800;font-size:11px;cursor:pointer;display:flex;align-items:center;gap:5px}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
 .btn-edit{background:#FFC100;color:#111;border-color:#FFC100}
 .btn-del{background:#fff;color:#ef4444;border-color:#fecaca}
 .btn-confirm-del{background:#ef4444;color:#fff;border-color:#ef4444}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal-box{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:400px;text-align:center}
 .modal-box h3{margin:0 0 8px 0;font-size:15px;font-weight:900}
-.modal-box p{margin:0 0 14px 0;font-size:12px;color:#666;line-height:1.4}
+.modal-box p{margin:0 0 14px 0;font-size:12px;color:#666;line-height:1.4;white-space:pre-line}
 .modal-box.left{text-align:left}
-.modal-box.left h3{text-align:left}
 .input{width:100%;padding:11px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;font-weight:600;margin-bottom:8px;outline:none}
 .input:focus{border-color:#FFC100}
 .label{font-size:11px;font-weight:800;color:#666;margin:8px 0 4px;display:block}
-@media(max-width:600px){.header-right .badge-count{display:none}.header h1{font-size:14px}}
+@media(max-width:600px){.header-right .badge-count{display:none}}
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="btn-back" onclick="location.href='inicio.html'">←</div>
-  <button class="btn-pedido" onclick="location.href='inicio.html'">📋 Pedidos</button>
-  <div style="display:none"><h1>Pedidos</h1><p id="contador">0 pedidos</p></div>
+  <!-- UN SOLO BOTON: FLECHA GRUESA + PEDIDOS -->
+  <div class="btn-top" onclick="location.href='inicio.html'">
+    <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg></span>
+    <span>Pedidos</span>
+  </div>
   <div class="header-right">
     <div class="badge-count" id="contadorTop">0 servicios</div>
   </div>
@@ -59,54 +62,43 @@
 
 <div class="wrap">
   <div class="top-cat">
-    <div class="cat">📋 Listado</div>
-    <input id="buscador" class="search" placeholder="🔍 Buscar por origen, destino o IP..." oninput="pintar()">
+    <div class="cat"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg> Listado</div>
+    <input id="buscador" class="search" placeholder="Buscar por origen, destino o IP..." oninput="pintar()">
     <input id="filtroFecha" type="date" class="date-filter" onchange="pintar()">
     <button class="btn" onclick="limpiarFiltros()">Limpiar</button>
   </div>
-
   <div id="lista"></div>
 </div>
 
-<!-- MODAL EDITAR - TODA LA INFO -->
+<!-- MODAL EDITAR -->
 <div id="modal" class="modal" onclick="if(event.target===this) cerrarModal()">
   <div class="modal-box left">
-    <h3>✏️ Editar Pedido</h3>
-    <span class="label">Fecha</span>
-    <input id="editFecha" class="input" type="date">
-    <span class="label">Hora</span>
-    <input id="editHora" class="input" type="time">
-    <span class="label">Origen</span>
-    <input id="editOrigen" class="input" placeholder="Origen">
-    <span class="label">Destino</span>
-    <input id="editDestino" class="input" placeholder="Destino">
-    <span class="label">Distancia km</span>
-    <input id="editDistancia" class="input" placeholder="Distancia km">
-    <span class="label">Valor $</span>
-    <input id="editValor" class="input" type="number" placeholder="Valor">
-    <span class="label">IP</span>
-    <input id="editIP" class="input" placeholder="IP">
+    <h3>Editar Pedido</h3>
+    <span class="label">Fecha</span><input id="editFecha" class="input" type="date">
+    <span class="label">Hora</span><input id="editHora" class="input" type="time">
+    <span class="label">Origen</span><input id="editOrigen" class="input" placeholder="Origen">
+    <span class="label">Destino</span><input id="editDestino" class="input" placeholder="Destino">
+    <span class="label">Distancia km</span><input id="editDistancia" class="input" placeholder="Distancia km">
+    <span class="label">Valor $</span><input id="editValor" class="input" type="number" placeholder="Valor">
+    <span class="label">IP</span><input id="editIP" class="input" placeholder="IP">
     <span class="label">Estado IP</span>
-    <select id="editIPStatus" class="input">
-      <option value="activa">IP Activa</option>
-      <option value="bloqueada">IP Bloqueada</option>
-    </select>
+    <select id="editIPStatus" class="input"><option value="activa">IP Activa</option><option value="bloqueada">IP Bloqueada</option></select>
     <div style="display:flex;gap:8px;margin-top:10px">
-      <button class="btn" style="flex:1" onclick="cerrarModal()">Cancelar</button>
-      <button class="btn btn-edit" style="flex:1" onclick="guardarEdicion()">Guardar</button>
+      <button class="btn" style="flex:1;justify-content:center" onclick="cerrarModal()">Cancelar</button>
+      <button class="btn btn-edit" style="flex:1;justify-content:center" onclick="guardarEdicion()">Guardar</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL ELIMINAR - CENTRO DE PANTALLA -->
+<!-- MODAL ELIMINAR CENTRO -->
 <div id="modalDel" class="modal" onclick="if(event.target===this) cerrarModalDel()">
   <div class="modal-box">
-    <div style="font-size:36px">🗑️</div>
+    <div style="width:56px;height:56px;border-radius:50%;background:#FEE2E2;display:flex;align-items:center;justify-content:center;margin:0 auto 10px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg></div>
     <h3>¿Eliminar este pedido?</h3>
     <p id="textoDel">Esta acción no se puede deshacer.</p>
     <div style="display:flex;gap:8px;margin-top:10px">
-      <button class="btn" style="flex:1" onclick="cerrarModalDel()">Cancelar</button>
-      <button class="btn btn-confirm-del" style="flex:1" onclick="confirmarEliminar()">Sí, eliminar</button>
+      <button class="btn" style="flex:1;justify-content:center" onclick="cerrarModalDel()">Cancelar</button>
+      <button class="btn btn-confirm-del" style="flex:1;justify-content:center" onclick="confirmarEliminar()">Sí, eliminar</button>
     </div>
   </div>
 </div>
@@ -117,26 +109,44 @@ firebase.initializeApp(firebaseConfig);
 const db=firebase.database();
 
 let todos=[];
-let editId=null;
-let deleteId=null;
+let porOrigen={}; // para saber de donde vino cada pedido y guardarlo en el mismo lugar
+let editId=null, deleteId=null, deleteOrigen=null;
 
-db.ref('pedidos').on('value', snap=>{
-  todos=[];
-  snap.forEach(child=>{
-    let p=child.val();
-    p.id=child.key;
-    todos.push(p);
-  });
-  todos.sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
-  pintar();
-});
-
-function limpiarFiltros(){
-  document.getElementById('buscador').value='';
-  document.getElementById('filtroFecha').value='';
-  pintar();
+function normalizar(p, id, origenNodo){
+  p.id=id; p._origenNodo=origenNodo;
+  // Soporta los nombres que usa tu app en transporte/ingreso
+  if(p.origen==null) p.origen=p.direccionOrigen||p.desde||p.puntoOrigen||'';
+  if(p.destino==null) p.destino=p.direccionDestino||p.hasta||p.puntoDestino||'';
+  if(p.distancia==null) p.distancia=p.km||p.kms||p.distanciaKm||'';
+  if(p.valor==null) p.valor=p.total||p.precio||p.costo||0;
+  if(p.total==null) p.total=p.valor;
+  if(!p.timestamp) p.timestamp=p.fechaHora||p.creado||p.createdAt||Date.now();
+  return p;
 }
 
+// LEER DE DONDE REALMENTE GUARDA TU APP: transporte/ingreso
+// Y TAMBIEN de pedidos por si ya hay algo ahi, para que no se pierda nada
+function cargar(){
+  db.ref('transporte/ingreso').on('value', snap=>{
+    porOrigen['transporte/ingreso']={};
+    snap.forEach(child=>{ let p=normalizar(child.val()||{}, child.key, 'transporte/ingreso'); porOrigen['transporte/ingreso'][child.key]=p; });
+    unirTodo();
+  });
+  db.ref('pedidos').on('value', snap=>{
+    porOrigen['pedidos']={};
+    snap.forEach(child=>{ let p=normalizar(child.val()||{}, child.key, 'pedidos'); porOrigen['pedidos'][child.key]=p; });
+    unirTodo();
+  });
+}
+function unirTodo(){
+  todos=[];
+  Object.values(porOrigen).forEach(mapa=>{ Object.values(mapa).forEach(p=>todos.push(p)); });
+  todos.sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
+  pintar();
+}
+cargar();
+
+function limpiarFiltros(){ document.getElementById('buscador').value=''; document.getElementById('filtroFecha').value=''; pintar(); }
 function getFiltrados(){
   let q=(document.getElementById('buscador').value||'').toLowerCase().trim();
   let fFecha=document.getElementById('filtroFecha').value;
@@ -148,24 +158,21 @@ function getFiltrados(){
       if(!p.fechaISO && iso!==fFecha) return false;
     }
     if(!q) return true;
-    let texto=((p.origen||p.direccionOrigen||'')+' '+(p.destino||p.direccionDestino||'')+' '+(p.ip||p.IP||'')+' '+(p.fecha||'')+' '+(p.hora||'')).toLowerCase();
+    let texto=((p.origen||'')+' '+(p.destino||'')+' '+(p.ip||p.IP||'')+' '+(p.fecha||'')+' '+(p.hora||'')).toLowerCase();
     return texto.includes(q);
   });
 }
-
 function formatoFechaHora(p){
   let d=new Date(p.timestamp||Date.now());
   let fecha = p.fecha || d.toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'});
   let hora = p.hora || d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
   return {fecha,hora};
 }
-
 function pintar(){
   let lista=document.getElementById('lista');
   let filtrados=getFiltrados();
   document.getElementById('contadorTop').innerText = filtrados.length+' servicios';
-  let cont=document.getElementById('contador'); if(cont) cont.innerText=todos.length+' pedidos';
-  if(filtrados.length===0){ lista.innerHTML='<div style="text-align:center;padding:40px;color:#888;font-weight:600">No hay pedidos<br><span style="font-size:11px;font-weight:400">Prueba con otro filtro o búsqueda</span></div>'; return; }
+  if(filtrados.length===0){ lista.innerHTML='<div style="text-align:center;padding:40px;color:#888;font-weight:600">No hay pedidos<br><span style="font-size:11px;font-weight:400">Haz un pedido y cuando finalice con WhatsApp va a aparecer aquí</span></div>'; return; }
   lista.innerHTML = filtrados.map(p=>{
     let fh=formatoFechaHora(p);
     let ip = p.ip || p.IP || '0.0.0.0';
@@ -174,42 +181,38 @@ function pintar(){
     return `
     <div class="card">
       <div class="card-top">
-        <div class="fecha">📅 ${fh.fecha} • ⏰ ${fh.hora}</div>
+        <div class="fecha"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> ${fh.fecha} &nbsp; <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> ${fh.hora}</div>
         <div class="valor">$${p.total||p.valor||0}</div>
       </div>
-      <div class="line"><b>📏 Distancia:</b> ${p.distancia||p.km||'0'} km</div>
-      <div class="line"><b>📍 Origen:</b> ${p.origen||p.direccionOrigen||'-'}</div>
-      <div class="line"><b>🏁 Destino:</b> ${p.destino||p.direccionDestino||'-'}</div>
-      <div class="line"><b>🌐 IP:</b> ${ip} <span class="ip ${ipStatus==='bloqueada'?'ip-bloqueada':'ip-activa'}">${ipStatus==='bloqueada'?'BLOQUEADA':'ACTIVA'}</span></div>
+      <div class="line"><b><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Distancia:</b> ${p.distancia||p.km||'0'} km</div>
+      <div class="line"><b><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Origen:</b> ${p.origen||'-'}</div>
+      <div class="line"><b><svg viewBox="0 0 24 24"><path d="M4 21V4l8 5 8-5v17"/><circle cx="12" cy="14" r="2"/></svg> Destino:</b> ${p.destino||'-'}</div>
+      <div class="line"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg> IP:</b> ${ip} <span class="ip ${ipStatus==='bloqueada'?'ip-bloqueada':'ip-activa'}">${ipStatus==='bloqueada'?'BLOQUEADA':'ACTIVA'}</span></div>
       <div class="actions">
-        <button class="btn btn-edit" onclick="editar('${p.id}')">Editar</button>
-        <button class="btn btn-del" onclick="eliminar('${p.id}')">Eliminar</button>
+        <button class="btn btn-edit" onclick="editar('${p._origenNodo}','${p.id}')"><svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg> Editar</button>
+        <button class="btn btn-del" onclick="eliminar('${p._origenNodo}','${p.id}')"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg> Eliminar</button>
       </div>
     </div>`;
   }).join('');
 }
-
-function editar(id){
-  let p=todos.find(x=>x.id===id);
+function editar(origenNodo,id){
+  let p=todos.find(x=>x.id===id && x._origenNodo===origenNodo);
   if(!p) return;
-  editId=id;
+  editId=id; window._editNodo=origenNodo;
   let d=new Date(p.timestamp||Date.now());
   let iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   let hh=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
   document.getElementById('editFecha').value=p.fechaISO||iso;
   document.getElementById('editHora').value=p.horaISO||hh;
-  document.getElementById('editOrigen').value=p.origen||p.direccionOrigen||'';
-  document.getElementById('editDestino').value=p.destino||p.direccionDestino||'';
-  document.getElementById('editDistancia').value=p.distancia||p.km||'';
+  document.getElementById('editOrigen').value=p.origen||'';
+  document.getElementById('editDestino').value=p.destino||'';
+  document.getElementById('editDistancia').value=p.distancia||'';
   document.getElementById('editValor').value=p.total||p.valor||'';
   document.getElementById('editIP').value=p.ip||'';
   document.getElementById('editIPStatus').value=p.ipEstado||'activa';
   document.getElementById('modal').style.display='flex';
 }
-function cerrarModal(){
-  document.getElementById('modal').style.display='none';
-  editId=null;
-}
+function cerrarModal(){ document.getElementById('modal').style.display='none'; editId=null; }
 function guardarEdicion(){
   if(!editId) return;
   let fechaVal=document.getElementById('editFecha').value;
@@ -228,25 +231,21 @@ function guardarEdicion(){
     ipEstado: document.getElementById('editIPStatus').value,
     fecha: fechaVal?dFecha.toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'}):'',
     hora: horaVal?dFecha.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}):'',
-    fechaISO: fechaVal||'',
-    horaISO: horaVal||'',
-    timestamp: dFecha.getTime()
+    fechaISO: fechaVal||'', horaISO: horaVal||'', timestamp: dFecha.getTime()
   };
-  db.ref('pedidos/'+editId).update(datos).then(()=>cerrarModal());
+  // Guarda en el mismo lugar de donde vino: transporte/ingreso
+  db.ref((window._editNodo||'transporte/ingreso')+'/'+editId).update(datos).then(()=>cerrarModal());
 }
-function eliminar(id){
-  let p=todos.find(x=>x.id===id);
-  deleteId=id;
+function eliminar(origenNodo,id){
+  let p=todos.find(x=>x.id===id && x._origenNodo===origenNodo);
+  deleteId=id; deleteOrigen=origenNodo;
   document.getElementById('textoDel').innerText = p ? ('Origen: '+(p.origen||'-')+'\nDestino: '+(p.destino||'-')+'\n¿Seguro que quieres eliminarlo?') : '¿Seguro que quieres eliminar este pedido?';
   document.getElementById('modalDel').style.display='flex';
 }
-function cerrarModalDel(){
-  document.getElementById('modalDel').style.display='none';
-  deleteId=null;
-}
+function cerrarModalDel(){ document.getElementById('modalDel').style.display='none'; deleteId=null; }
 function confirmarEliminar(){
   if(!deleteId) return;
-  db.ref('pedidos/'+deleteId).remove().then(()=>cerrarModalDel());
+  db.ref((deleteOrigen||'transporte/ingreso')+'/'+deleteId).remove().then(()=>cerrarModalDel());
 }
 </script>
 </body></html>
