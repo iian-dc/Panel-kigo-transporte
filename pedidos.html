@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- saved from url=(0064)https://kigo-transporte-dolores.web.app/login/pedidos/index.html -->
-<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<html lang="es"><head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pedidos - Kigo</title>
 <script src="./Pedidos - Kigo_files/firebase-app-compat.js.descarga"></script>
@@ -8,17 +8,23 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8fafc;font-family:Inter,system-ui}
 .header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #eee;padding:14px 18px;display:flex;align-items:center;gap:12px}
-.btn-back{width:40px;height:40px;border-radius:12px;background:#f3f4f6;border:1px solid #eee;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:900}
+.btn-back{width:40px;height:40px;min-width:40px;border-radius:12px;background:#FFC100;border:1px solid #FFC100;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:900;color:#fff;font-size:20px}
+.btn-pedido{background:#FFC100;color:#fff;border:1px solid #FFC100;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;gap:6px}
 .header h1{margin:0;font-size:16px;font-weight:900}
 .header p{margin:0;font-size:11px;color:#888}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.badge-count{background:#111;color:#fff;padding:8px 12px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap}
 .wrap{max-width:900px;margin:0 auto;padding:16px}
-.top-cat{background:#fff;border:1px solid #eee;border-radius:14px;padding:10px;display:flex;gap:8px;margin-bottom:14px}
-.cat{padding:8px 14px;border-radius:999px;background:#111;color:#fff;font-size:12px;font-weight:800;border:1px solid #111}
+.top-cat{background:#fff;border:1px solid #eee;border-radius:14px;padding:10px;display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.cat{padding:8px 14px;border-radius:999px;background:#111;color:#fff;font-size:12px;font-weight:800;border:1px solid #111;white-space:nowrap}
+.search{flex:1;min-width:160px;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:999px;font-size:12px;font-weight:600;outline:none}
+.search:focus{border-color:#FFC100}
+.date-filter{padding:9px 10px;border:1.5px solid #e5e7eb;border-radius:999px;font-size:12px;font-weight:600;outline:none}
 .card{background:#fff;border-radius:14px;border:1px solid #eee;padding:14px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
-.card-top{display:flex;justify-content:space-between;align-items:center}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .card-top .fecha{font-size:11px;font-weight:700;color:#666}
-.card-top .valor{font-size:15px;font-weight:900;color:#111}
-.line{font-size:12px;color:#333;margin:5px 0;line-height:1.3}
+.card-top .valor{font-size:16px;font-weight:900;color:#111;white-space:nowrap}
+.line{font-size:12px;color:#333;margin:5px 0;line-height:1.4}
 .line b{color:#111;font-weight:800}
 .ip{font-size:10px;font-weight:900;padding:4px 8px;border-radius:999px;display:inline-block;margin-top:6px}
 .ip-activa{background:#DCFCE7;color:#166534}
@@ -27,83 +33,60 @@
 .btn{padding:8px 14px;border-radius:10px;border:1px solid #eee;font-weight:800;font-size:11px;cursor:pointer}
 .btn-edit{background:#FFC100;color:#111;border-color:#FFC100}
 .btn-del{background:#fff;color:#ef4444;border-color:#fecaca}
+.btn-confirm-del{background:#ef4444;color:#fff;border-color:#ef4444}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-.modal-box{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:400px}
-.modal-box h3{margin:0 0 12px 0;font-size:14px;font-weight:900}
+.modal-box{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:400px;text-align:center}
+.modal-box h3{margin:0 0 8px 0;font-size:15px;font-weight:900}
+.modal-box p{margin:0 0 14px 0;font-size:12px;color:#666;line-height:1.4}
+.modal-box.left{text-align:left}
+.modal-box.left h3{text-align:left}
 .input{width:100%;padding:11px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;font-weight:600;margin-bottom:8px;outline:none}
 .input:focus{border-color:#FFC100}
+.label{font-size:11px;font-weight:800;color:#666;margin:8px 0 4px;display:block}
+@media(max-width:600px){.header-right .badge-count{display:none}.header h1{font-size:14px}}
 </style>
 </head>
 <body>
 
 <div class="header">
   <div class="btn-back" onclick="location.href='inicio.html'">←</div>
-  <div>
-    <h1>Pedidos</h1>
-    <p id="contador">3 pedidos</p>
+  <button class="btn-pedido" onclick="location.href='inicio.html'">📋 Pedidos</button>
+  <div style="display:none"><h1>Pedidos</h1><p id="contador">0 pedidos</p></div>
+  <div class="header-right">
+    <div class="badge-count" id="contadorTop">0 servicios</div>
   </div>
 </div>
 
 <div class="wrap">
   <div class="top-cat">
     <div class="cat">📋 Listado</div>
-    <div style="font-size:11px;color:#888;display:flex;align-items:center">Todos los pedidos</div>
+    <input id="buscador" class="search" placeholder="🔍 Buscar por origen, destino o IP..." oninput="pintar()">
+    <input id="filtroFecha" type="date" class="date-filter" onchange="pintar()">
+    <button class="btn" onclick="limpiarFiltros()">Limpiar</button>
   </div>
 
-  <div id="lista">
-    <div class="card">
-      <div class="card-top">
-        <div class="fecha">📅 13 nov 2026 • ⏰ 08:16 a.&nbsp;m.</div>
-        <div class="valor">$41</div>
-      </div>
-      <div class="line"><b>📏 Distancia:</b> 2.82 km</div>
-      <div class="line"><b>📍 Origen:</b> Coroneo 25, Margaritas 2da Secc, 37803 Dolores Hidalgo Cuna de la Independencia Nacional, Gto., México</div>
-      <div class="line"><b>🏁 Destino:</b> Av. Sur 19</div>
-      <div class="line"><b>🌐 IP:</b> 187.243.49.2 <span class="ip ip-activa">ACTIVA</span></div>
-      <div class="actions">
-        <button class="btn btn-edit" onclick="editar('-P6KG6q5eskSBOHq3dwg')">Editar</button>
-        <button class="btn btn-del" onclick="eliminar('-P6KG6q5eskSBOHq3dwg')">Eliminar</button>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-top">
-        <div class="fecha">📅 09 nov 2026 • ⏰ 05:20 p.m.</div>
-        <div class="valor">$41</div>
-      </div>
-      <div class="line"><b>📏 Distancia:</b> 3.07 km</div>
-      <div class="line"><b>📍 Origen:</b> Tamaulipas 75</div>
-      <div class="line"><b>🏁 Destino:</b> Chapalita</div>
-      <div class="line"><b>🌐 IP:</b> 187.243.48.12 <span class="ip ip-activa">ACTIVA</span></div>
-      <div class="actions">
-        <button class="btn btn-edit" onclick="editar('-P61bKLisrV48Vl5b3ss')">Editar</button>
-        <button class="btn btn-del" onclick="eliminar('-P61bKLisrV48Vl5b3ss')">Eliminar</button>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-top">
-        <div class="fecha">📅 05 nov 2026 • ⏰ 09:58 p.m.</div>
-        <div class="valor">$46</div>
-      </div>
-      <div class="line"><b>📏 Distancia:</b> 3.10 km</div>
-      <div class="line"><b>📍 Origen:</b> Avenida Nte. 39 C, Paseos del Maurel, 37800 Dolores Hidalgo Cuna de la Independencia Nacional, Gto., México</div>
-      <div class="line"><b>🏁 Destino:</b> 15 de Septiembre</div>
-      <div class="line"><b>🌐 IP:</b> 148.224.32.8 <span class="ip ip-activa">ACTIVA</span></div>
-      <div class="actions">
-        <button class="btn btn-edit" onclick="editar('-P5j-SEd8tchgwhm9n13')">Editar</button>
-        <button class="btn btn-del" onclick="eliminar('-P5j-SEd8tchgwhm9n13')">Eliminar</button>
-      </div>
-    </div></div>
+  <div id="lista"></div>
 </div>
 
-<!-- MODAL EDITAR -->
+<!-- MODAL EDITAR - TODA LA INFO -->
 <div id="modal" class="modal" onclick="if(event.target===this) cerrarModal()">
-  <div class="modal-box">
-    <h3>Editar Pedido</h3>
+  <div class="modal-box left">
+    <h3>✏️ Editar Pedido</h3>
+    <span class="label">Fecha</span>
+    <input id="editFecha" class="input" type="date">
+    <span class="label">Hora</span>
+    <input id="editHora" class="input" type="time">
+    <span class="label">Origen</span>
     <input id="editOrigen" class="input" placeholder="Origen">
+    <span class="label">Destino</span>
     <input id="editDestino" class="input" placeholder="Destino">
+    <span class="label">Distancia km</span>
     <input id="editDistancia" class="input" placeholder="Distancia km">
+    <span class="label">Valor $</span>
     <input id="editValor" class="input" type="number" placeholder="Valor">
+    <span class="label">IP</span>
     <input id="editIP" class="input" placeholder="IP">
+    <span class="label">Estado IP</span>
     <select id="editIPStatus" class="input">
       <option value="activa">IP Activa</option>
       <option value="bloqueada">IP Bloqueada</option>
@@ -115,6 +98,19 @@
   </div>
 </div>
 
+<!-- MODAL ELIMINAR - CENTRO DE PANTALLA -->
+<div id="modalDel" class="modal" onclick="if(event.target===this) cerrarModalDel()">
+  <div class="modal-box">
+    <div style="font-size:36px">🗑️</div>
+    <h3>¿Eliminar este pedido?</h3>
+    <p id="textoDel">Esta acción no se puede deshacer.</p>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn" style="flex:1" onclick="cerrarModalDel()">Cancelar</button>
+      <button class="btn btn-confirm-del" style="flex:1" onclick="confirmarEliminar()">Sí, eliminar</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const firebaseConfig={apiKey:"AIzaSyDjxi5qxVVbC7lufDPdBWRUzkiSZ2o9gnE",authDomain:"kigo-transporte.firebaseapp.com",databaseURL:"https://kigo-transporte-default-rtdb.firebaseio.com",projectId:"kigo-transporte"};
 firebase.initializeApp(firebaseConfig);
@@ -122,6 +118,7 @@ const db=firebase.database();
 
 let todos=[];
 let editId=null;
+let deleteId=null;
 
 db.ref('pedidos').on('value', snap=>{
   todos=[];
@@ -134,20 +131,50 @@ db.ref('pedidos').on('value', snap=>{
   pintar();
 });
 
+function limpiarFiltros(){
+  document.getElementById('buscador').value='';
+  document.getElementById('filtroFecha').value='';
+  pintar();
+}
+
+function getFiltrados(){
+  let q=(document.getElementById('buscador').value||'').toLowerCase().trim();
+  let fFecha=document.getElementById('filtroFecha').value;
+  return todos.filter(p=>{
+    if(fFecha){
+      let d=new Date(p.timestamp||Date.now());
+      let iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      if(p.fechaISO && p.fechaISO!==fFecha && iso!==fFecha) return false;
+      if(!p.fechaISO && iso!==fFecha) return false;
+    }
+    if(!q) return true;
+    let texto=((p.origen||p.direccionOrigen||'')+' '+(p.destino||p.direccionDestino||'')+' '+(p.ip||p.IP||'')+' '+(p.fecha||'')+' '+(p.hora||'')).toLowerCase();
+    return texto.includes(q);
+  });
+}
+
+function formatoFechaHora(p){
+  let d=new Date(p.timestamp||Date.now());
+  let fecha = p.fecha || d.toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'});
+  let hora = p.hora || d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+  return {fecha,hora};
+}
+
 function pintar(){
   let lista=document.getElementById('lista');
-  document.getElementById('contador').innerText = todos.length+' pedidos';
-  if(todos.length===0){ lista.innerHTML='<div style="text-align:center;padding:40px;color:#888;font-weight:600">No hay pedidos</div>'; return; }
-  lista.innerHTML = todos.map(p=>{
-    let fecha = p.fecha || new Date(p.timestamp||Date.now()).toLocaleDateString();
-    let hora = p.hora || new Date(p.timestamp||Date.now()).toLocaleTimeString();
+  let filtrados=getFiltrados();
+  document.getElementById('contadorTop').innerText = filtrados.length+' servicios';
+  let cont=document.getElementById('contador'); if(cont) cont.innerText=todos.length+' pedidos';
+  if(filtrados.length===0){ lista.innerHTML='<div style="text-align:center;padding:40px;color:#888;font-weight:600">No hay pedidos<br><span style="font-size:11px;font-weight:400">Prueba con otro filtro o búsqueda</span></div>'; return; }
+  lista.innerHTML = filtrados.map(p=>{
+    let fh=formatoFechaHora(p);
     let ip = p.ip || p.IP || '0.0.0.0';
     let ipStatus = (p.ipStatus||p.ipBloqueada?'bloqueada':'activa');
     if(p.ipEstado) ipStatus = p.ipEstado;
     return `
     <div class="card">
       <div class="card-top">
-        <div class="fecha">📅 ${fecha} • ⏰ ${hora}</div>
+        <div class="fecha">📅 ${fh.fecha} • ⏰ ${fh.hora}</div>
         <div class="valor">$${p.total||p.valor||0}</div>
       </div>
       <div class="line"><b>📏 Distancia:</b> ${p.distancia||p.km||'0'} km</div>
@@ -166,6 +193,11 @@ function editar(id){
   let p=todos.find(x=>x.id===id);
   if(!p) return;
   editId=id;
+  let d=new Date(p.timestamp||Date.now());
+  let iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  let hh=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  document.getElementById('editFecha').value=p.fechaISO||iso;
+  document.getElementById('editHora').value=p.horaISO||hh;
   document.getElementById('editOrigen').value=p.origen||p.direccionOrigen||'';
   document.getElementById('editDestino').value=p.destino||p.direccionDestino||'';
   document.getElementById('editDistancia').value=p.distancia||p.km||'';
@@ -180,23 +212,41 @@ function cerrarModal(){
 }
 function guardarEdicion(){
   if(!editId) return;
+  let fechaVal=document.getElementById('editFecha').value;
+  let horaVal=document.getElementById('editHora').value;
+  let dFecha=fechaVal?new Date(fechaVal+'T'+(horaVal||'12:00')):new Date();
   let datos={
     origen: document.getElementById('editOrigen').value,
+    direccionOrigen: document.getElementById('editOrigen').value,
     destino: document.getElementById('editDestino').value,
+    direccionDestino: document.getElementById('editDestino').value,
     distancia: document.getElementById('editDistancia').value,
+    km: document.getElementById('editDistancia').value,
     valor: parseInt(document.getElementById('editValor').value)||0,
     total: parseInt(document.getElementById('editValor').value)||0,
     ip: document.getElementById('editIP').value,
-    ipEstado: document.getElementById('editIPStatus').value
+    ipEstado: document.getElementById('editIPStatus').value,
+    fecha: fechaVal?dFecha.toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'}):'',
+    hora: horaVal?dFecha.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}):'',
+    fechaISO: fechaVal||'',
+    horaISO: horaVal||'',
+    timestamp: dFecha.getTime()
   };
   db.ref('pedidos/'+editId).update(datos).then(()=>cerrarModal());
 }
 function eliminar(id){
-  if(confirm('¿Eliminar este pedido?')){
-    db.ref('pedidos/'+id).remove();
-  }
+  let p=todos.find(x=>x.id===id);
+  deleteId=id;
+  document.getElementById('textoDel').innerText = p ? ('Origen: '+(p.origen||'-')+'\nDestino: '+(p.destino||'-')+'\n¿Seguro que quieres eliminarlo?') : '¿Seguro que quieres eliminar este pedido?';
+  document.getElementById('modalDel').style.display='flex';
+}
+function cerrarModalDel(){
+  document.getElementById('modalDel').style.display='none';
+  deleteId=null;
+}
+function confirmarEliminar(){
+  if(!deleteId) return;
+  db.ref('pedidos/'+deleteId).remove().then(()=>cerrarModalDel());
 }
 </script>
-
-
 </body></html>
