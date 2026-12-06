@@ -124,19 +124,64 @@ function normalizar(p, id, origenNodo){
   return p;
 }
 
+// CORREGIDO: Detecta si el hijo es un pedido directo o una carpeta con pedidos adentro
+// Ejemplo 1: transporte/ingreso/-IDpedido = pedido
+// Ejemplo 2: transporte/ingreso/-IDusuario/-IDpedido = pedido
+function esPedido(val){
+  if(!val || typeof val!=='object') return false;
+  return val.origen!=null || val.direccionOrigen!=null || val.destino!=null || val.direccionDestino!=null || val.desde!=null || val.hasta!=null || val.total!=null || val.precio!=null || val.costo!=null || val.valor!=null || val.km!=null || val.distancia!=null || val.fechaHora!=null || val.timestamp!=null;
+}
+function procesarHijos(nodo, snap, mapa){
+  snap.forEach(child=>{
+    let val = child.val()||{};
+    let key = child.key;
+    // Caso 1: es pedido directo
+    if(esPedido(val)){
+      let p=normalizar(val, key, nodo);
+      p._rutaCompleta = nodo+'/'+key;
+      mapa[key]=p;
+    } else {
+      // Caso 2: es carpeta (usuario / fecha / etc) -> buscar pedidos adentro
+      Object.keys(val).forEach(subKey=>{
+        let subVal = val[subKey];
+        if(subVal && typeof subVal==='object'){
+          // Si el subnivel también es carpeta, bajar un nivel más
+          if(esPedido(subVal)){
+            let p=normalizar(subVal, subKey, nodo);
+            p._rutaCompleta = nodo+'/'+key+'/'+subKey;
+            mapa[key+'_'+subKey]=p;
+          } else {
+            Object.keys(subVal).forEach(subSubKey=>{
+              let subSubVal = subVal[subSubKey];
+              if(subSubVal && typeof subSubVal==='object' && esPedido(subSubVal)){
+                let p=normalizar(subSubVal, subSubKey, nodo);
+                p._rutaCompleta = nodo+'/'+key+'/'+subKey+'/'+subSubKey;
+                mapa[key+'_'+subKey+'_'+subSubKey]=p;
+              }
+            });
+          }
+        }
+      });
+    }
+  });
+}
+
 // LEER DE DONDE REALMENTE GUARDA TU APP: transporte/ingreso
 // Y TAMBIEN de pedidos por si ya hay algo ahi, para que no se pierda nada
 function cargar(){
-  db.ref('transporte/ingreso').on('value', snap=>{
-    porOrigen['transporte/ingreso']={};
-    snap.forEach(child=>{ let p=normalizar(child.val()||{}, child.key, 'transporte/ingreso'); porOrigen['transporte/ingreso'][child.key]=p; });
-    unirTodo();
-  });
-  db.ref('pedidos').on('value', snap=>{
-    porOrigen['pedidos']={};
-    snap.forEach(child=>{ let p=normalizar(child.val()||{}, child.key, 'pedidos'); porOrigen['pedidos'][child.key]=p; });
-    unirTodo();
-  });
+  function escuchar(nodo){
+    db.ref(nodo).on('value', snap=>{
+      porOrigen[nodo]={};
+      procesarHijos(nodo, snap, porOrigen[nodo]);
+      unirTodo();
+    });
+  }
+  escuchar('transporte/ingreso');
+  escuchar('pedidos');
+  escuchar('transporte/pedidos');
+  escuchar('transporte/pendientes');
+  escuchar('kigo/pedidos');
+  escuchar('solicitudes');
 }
 function unirTodo(){
   todos=[];
@@ -199,6 +244,7 @@ function editar(origenNodo,id){
   let p=todos.find(x=>x.id===id && x._origenNodo===origenNodo);
   if(!p) return;
   editId=id; window._editNodo=origenNodo;
+  window._editRuta = p._rutaCompleta || (origenNodo+'/'+id);
   let d=new Date(p.timestamp||Date.now());
   let iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   let hh=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
@@ -233,19 +279,20 @@ function guardarEdicion(){
     hora: horaVal?dFecha.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'}):'',
     fechaISO: fechaVal||'', horaISO: horaVal||'', timestamp: dFecha.getTime()
   };
-  // Guarda en el mismo lugar de donde vino: transporte/ingreso
-  db.ref((window._editNodo||'transporte/ingreso')+'/'+editId).update(datos).then(()=>cerrarModal());
+  // Guarda en el mismo lugar de donde vino: usa la ruta completa real
+  db.ref(window._editRuta||((window._editNodo||'transporte/ingreso')+'/'+editId)).update(datos).then(()=>cerrarModal());
 }
 function eliminar(origenNodo,id){
   let p=todos.find(x=>x.id===id && x._origenNodo===origenNodo);
   deleteId=id; deleteOrigen=origenNodo;
+  window._deleteRuta = p ? (p._rutaCompleta || (origenNodo+'/'+id)) : (origenNodo+'/'+id);
   document.getElementById('textoDel').innerText = p ? ('Origen: '+(p.origen||'-')+'\nDestino: '+(p.destino||'-')+'\n¿Seguro que quieres eliminarlo?') : '¿Seguro que quieres eliminar este pedido?';
   document.getElementById('modalDel').style.display='flex';
 }
 function cerrarModalDel(){ document.getElementById('modalDel').style.display='none'; deleteId=null; }
 function confirmarEliminar(){
   if(!deleteId) return;
-  db.ref((deleteOrigen||'transporte/ingreso')+'/'+deleteId).remove().then(()=>cerrarModalDel());
+  db.ref(window._deleteRuta||((deleteOrigen||'transporte/ingreso')+'/'+deleteId)).remove().then(()=>cerrarModalDel());
 }
 </script>
 </body></html>
