@@ -13,14 +13,19 @@
 .btn-top .arrow svg{width:26px;height:26px;stroke:#fff;stroke-width:3.5}
 .header-right{margin-left:auto;display:flex;align-items:center;gap:8px}
 .badge-count{background:#111;color:#fff;padding:8px 12px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap}
-.wrap{max-width:900px;margin:0 auto;padding:16px}
+.wrap{max-width:1400px;margin:0 auto;padding:16px}
 .top-cat{background:#fff;border:1px solid #eee;border-radius:14px;padding:10px;display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
 .cat{padding:8px 14px;border-radius:999px;background:#111;color:#fff;font-size:12px;font-weight:800;border:1px solid #111;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .cat svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2}
 .search{flex:1;min-width:160px;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:999px;font-size:12px;font-weight:600;outline:none}
 .search:focus{border-color:#FFC100}
 .date-filter{padding:9px 10px;border:1.5px solid #e5e7eb;border-radius:999px;font-size:12px;font-weight:600;outline:none}
-.card{background:#fff;border-radius:14px;border:1px solid #eee;padding:14px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+/* NUEVO: PANTALLA DIVIDIDA */
+.layout{display:flex;gap:14px;align-items:flex-start}
+.col-izq{flex:0 0 430px;max-width:430px;width:100%}
+.col-der{flex:1;position:sticky;top:76px}
+.card{background:#fff;border-radius:14px;border:1px solid #eee;padding:14px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.03);cursor:pointer}
+.card.selected{border:2px solid #FFC100;box-shadow:0 4px 16px rgba(255,193,0,.25)}
 .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .card-top .fecha{font-size:11px;font-weight:700;color:#666;display:flex;align-items:center;gap:6px}
 .card-top .valor{font-size:16px;font-weight:900;color:#111;white-space:nowrap}
@@ -30,12 +35,23 @@
 .ip{font-size:10px;font-weight:900;padding:4px 8px;border-radius:999px;display:inline-block;margin-top:6px}
 .ip-activa{background:#DCFCE7;color:#166534}
 .ip-bloqueada{background:#FEE2E2;color:#991B1B}
+.ciudad{font-size:11px;font-weight:700;color:#666;margin-top:6px;display:flex;align-items:center;gap:5px}
 .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
 .btn{padding:8px 14px;border-radius:10px;border:1px solid #eee;font-weight:800;font-size:11px;cursor:pointer;display:flex;align-items:center;gap:5px}
 .btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
 .btn-edit{background:#FFC100;color:#111;border-color:#FFC100}
 .btn-del{background:#fff;color:#ef4444;border-color:#fecaca}
 .btn-confirm-del{background:#ef4444;color:#fff;border-color:#ef4444}
+/* PANEL DERECHO */
+.detalle{background:#fff;border:1px solid #eee;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.detalle h3{margin:0 0 4px;font-size:15px;font-weight:900}
+.detalle .sub{font-size:12px;color:#666;margin-bottom:10px}
+.mapa{width:100%;height:320px;border:0;border-radius:12px;background:#eee}
+.mapa-vacio{height:320px;border-radius:12px;background:#f8fafc;border:1px dashed #ddd;display:flex;align-items:center;justify-content:center;text-align:center;color:#888;font-size:12px;font-weight:600;padding:20px}
+.historial{margin-top:14px;background:#f8fafc;border:1px solid #eee;border-radius:12px;padding:12px;display:flex;gap:10px}
+.hist-box{flex:1;background:#fff;border:1px solid #eee;border-radius:10px;padding:10px;text-align:center}
+.hist-box b{font-size:18px;display:block}
+.hist-box span{font-size:11px;color:#666;font-weight:700}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal-box{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:400px;text-align:center}
 .modal-box h3{margin:0 0 8px 0;font-size:15px;font-weight:900}
@@ -44,7 +60,7 @@
 .input{width:100%;padding:11px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;font-weight:600;margin-bottom:8px;outline:none}
 .input:focus{border-color:#FFC100}
 .label{font-size:11px;font-weight:800;color:#666;margin:8px 0 4px;display:block}
-@media(max-width:600px){.header-right .badge-count{display:none}}
+@media(max-width:900px){.layout{flex-direction:column}.col-izq{max-width:100%;flex:1}.col-der{position:static;width:100%}.header-right .badge-count{display:none}}
 </style>
 </head>
 <body>
@@ -66,8 +82,13 @@
     <input id="filtroFecha" type="date" class="date-filter" onchange="pintar()">
     <button class="btn" onclick="limpiarFiltros()">Limpiar</button>
   </div>
-  <div id="estadoConexion" style="font-size:11px;font-weight:700;color:#999;text-align:center;margin-bottom:8px">Conectando con Firebase...</div>
-  <div id="lista"></div>
+
+  <div class="layout">
+    <!-- IZQUIERDA: LISTADO -->
+    <div class="col-izq"><div id="lista"></div></div>
+    <!-- DERECHA: DETALLE + MAPA + HISTORIAL -->
+    <div class="col-der"><div id="detalle"></div></div>
+  </div>
 </div>
 
 <!-- MODAL EDITAR -->
@@ -111,6 +132,8 @@ const db=firebase.database();
 let todos=[];
 let porOrigen={};
 let editId=null, deleteId=null, deleteOrigen=null;
+let seleccionadoClave=null;
+let cacheCiudad={};
 
 function normalizar(p, id, origenNodo){
   if(!p) p={};
@@ -166,15 +189,9 @@ function cargar(){
     db.ref(nodo).on('value', snap=>{
       porOrigen[nodo]={};
       procesarHijos(nodo, snap, porOrigen[nodo]);
-      document.getElementById('estadoConexion').innerText = 'Conectado - escuchando pedidos en vivo';
-      document.getElementById('estadoConexion').style.color = '#16a34a';
       unirTodo();
-    }, function(err){
-      document.getElementById('estadoConexion').innerText = 'Error de conexión: ' + err.message;
-      document.getElementById('estadoConexion').style.color = '#ef4444';
     });
   }
-  // ESTE ES EL PRINCIPAL: aquí guarda Confirmar Servicio
   escuchar('transporte/ingreso');
   escuchar('pedidos');
   escuchar('transporte/pedidos');
@@ -186,7 +203,9 @@ function unirTodo(){
   todos=[];
   Object.values(porOrigen).forEach(mapa=>{ Object.values(mapa).forEach(p=>todos.push(p)); });
   todos.sort((a,b)=>(b.timestamp||0)-(a.timestamp||0));
+  if(!seleccionadoClave && todos.length>0) seleccionadoClave = todos[0]._clave + '|' + todos[0]._origenNodo;
   pintar();
+  pintarDetalle();
 }
 cargar();
 
@@ -212,6 +231,40 @@ function formatoFechaHora(p){
   let hora = p.hora || d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
   return {fecha,hora};
 }
+// CIUDAD REAL: primero por IP, si no hay IP real, por coordenadas
+async function obtenerCiudad(p){
+  if(p.ciudad && p.ciudad!=='') return p.ciudad;
+  let ip = p.ip||p.IP||'';
+  let cacheKey = ip || (p.origenLat+','+p.origenLng);
+  if(cacheCiudad[cacheKey]) return cacheCiudad[cacheKey];
+  // 1. Por IP real
+  if(ip && ip!=='0.0.0.0' && ip!==''){
+    try{
+      let r = await fetch('https://ip-api.com/json/'+ip+'?fields=city,regionName,country');
+      let j = await r.json();
+      if(j && j.city){ let c = j.city + (j.regionName? ', '+j.regionName : ''); cacheCiudad[cacheKey]=c; return c; }
+    }catch(e){}
+  }
+  // 2. Por ubicación GPS del pedido
+  let lat = p.origenLat||p.lat||'';
+  let lng = p.origenLng||p.lng||'';
+  if(lat && lng){
+    try{
+      let r = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+lat+'&lon='+lng+'&zoom=10&addressdetails=1');
+      let j = await r.json();
+      let a = j.address||{};
+      let c = a.city || a.town || a.village || a.municipality || a.state || '';
+      if(c){ cacheCiudad[cacheKey]=c; return c; }
+    }catch(e){}
+  }
+  // 3. Por texto de origen
+  if(p.origen){
+    let partes = p.origen.split(',');
+    let ultimo = partes[partes.length-1].trim();
+    if(ultimo && ultimo.length<40){ cacheCiudad[cacheKey]=ultimo; return ultimo; }
+  }
+  return 'Ubicación no disponible';
+}
 function pintar(){
   let lista=document.getElementById('lista');
   let filtrados=getFiltrados();
@@ -222,8 +275,10 @@ function pintar(){
     let ip = p.ip || p.IP || '0.0.0.0';
     let ipStatus = (p.ipStatus||p.ipBloqueada?'bloqueada':'activa');
     if(p.ipEstado) ipStatus = p.ipEstado;
+    let claveFull = p._clave+'|'+p._origenNodo;
+    let sel = (claveFull===seleccionadoClave) ? 'selected' : '';
     return `
-    <div class="card">
+    <div class="card ${sel}" onclick="seleccionar('${p._origenNodo}','${p._clave}')">
       <div class="card-top">
         <div class="fecha"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> ${fh.fecha} &nbsp; <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> ${fh.hora}</div>
         <div class="valor">$${p.total||p.valor||0}</div>
@@ -232,12 +287,68 @@ function pintar(){
       <div class="line"><b><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Origen:</b> ${p.origen||'-'}</div>
       <div class="line"><b><svg viewBox="0 0 24 24"><path d="M4 21V4l8 5 8-5v17"/><circle cx="12" cy="14" r="2"/></svg> Destino:</b> ${p.destino||'-'}</div>
       <div class="line"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg> IP:</b> ${ip} <span class="ip ${ipStatus==='bloqueada'?'ip-bloqueada':'ip-activa'}">${ipStatus==='bloqueada'?'BLOQUEADA':'ACTIVA'}</span></div>
-      <div class="actions">
+      <div class="ciudad">📍 Ciudad: <span id="ciudad-${p._clave}" style="color:#111">Buscando ciudad...</span></div>
+      <div class="actions" onclick="event.stopPropagation()">
         <button class="btn btn-edit" onclick="editar('${p._origenNodo}','${p._clave}')"><svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg> Editar</button>
         <button class="btn btn-del" onclick="eliminar('${p._origenNodo}','${p._clave}')"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg> Eliminar</button>
       </div>
     </div>`;
   }).join('');
+  // Cargar ciudades en segundo plano sin bloquear
+  filtrados.forEach(p=>{
+    obtenerCiudad(p).then(c=>{
+      let el=document.getElementById('ciudad-'+p._clave);
+      if(el) el.innerText=c;
+    });
+  });
+}
+function seleccionar(origenNodo, clave){
+  seleccionadoClave = clave+'|'+origenNodo;
+  pintar();
+  pintarDetalle();
+}
+function pintarDetalle(){
+  let cont=document.getElementById('detalle');
+  if(!todos.length){ cont.innerHTML='<div class="detalle" style="text-align:center;color:#888;font-weight:600;padding:40px">No hay pedidos todavía<br><span style="font-size:11px;font-weight:400">Selecciona un pedido para ver su ubicación</span></div>'; return; }
+  let p = todos.find(x=> (x._clave+'|'+x._origenNodo)===seleccionadoClave) || todos[0];
+  let fh=formatoFechaHora(p);
+  let ip = p.ip||p.IP||'0.0.0.0';
+  let ipStatus = p.ipEstado || 'activa';
+  let lat = p.origenLat||p.lat||'';
+  let lng = p.origenLng||p.lng||'';
+  let mapaHTML='';
+  if(lat && lng){
+    mapaHTML = '<iframe class="mapa" src="https://maps.google.com/maps?q='+lat+','+lng+'&z=15&output=embed" loading="lazy"></iframe><div style="display:flex;gap:8px;margin-top:8px"><a class="btn" style="flex:1;justify-content:center;text-decoration:none;color:#111" href="https://www.google.com/maps/search/?api=1&query='+lat+','+lng+'" target="_blank">Abrir en Google Maps</a><a class="btn" style="flex:1;justify-content:center;text-decoration:none;color:#111" href="https://www.google.com/maps/dir/'+lat+','+lng+'/'+(p.destLat||'')+','+(p.destLng||'')+'" target="_blank">Ver ruta</a></div>';
+  } else if(p.origen){
+    mapaHTML = '<iframe class="mapa" src="https://maps.google.com/maps?q='+encodeURIComponent(p.origen)+'&z=14&output=embed" loading="lazy"></iframe><div style="display:flex;gap:8px;margin-top:8px"><a class="btn" style="flex:1;justify-content:center;text-decoration:none;color:#111" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.origen)+'" target="_blank">Abrir en Google Maps</a></div>';
+  } else {
+    mapaHTML = '<div class="mapa-vacio">Este pedido no tiene ubicación GPS guardada</div>';
+  }
+  // HISTORIAL: mismo cliente por misma IP
+  let mismos = todos.filter(x=> (x.ip||x.IP||'')===ip && ip!=='0.0.0.0' && ip!=='');
+  if(mismos.length===0) mismos=[p];
+  let totalIngresos = mismos.reduce((s,x)=> s + (parseInt(x.total||x.valor||0)||0), 0);
+  let ultimaFecha = mismos.length? formatoFechaHora(mismos[0]).fecha : '-';
+  cont.innerHTML = `
+  <div class="detalle">
+    <h3>📍 Ubicación del cliente en tiempo real</h3>
+    <div class="sub">${fh.fecha} - ${fh.hora} &nbsp;•&nbsp; ${p.origen||'-'} → ${p.destino||'-'}</div>
+    ${mapaHTML}
+    <div style="margin-top:12px">
+      <div class="line"><b>Origen:</b> ${p.origen||'-'}</div>
+      <div class="line"><b>Destino:</b> ${p.destino||'-'}</div>
+      <div class="line"><b>Distancia:</b> ${p.distancia||'0'} km &nbsp;•&nbsp; <b>Valor:</b> $${p.total||p.valor||0}</div>
+      <div class="line"><b>IP:</b> ${ip} <span class="ip ${ipStatus==='bloqueada'?'ip-bloqueada':'ip-activa'}">${ipStatus==='bloqueada'?'BLOQUEADA':'ACTIVA'}</span></div>
+      <div class="line"><b>Ciudad:</b> <span id="ciudad-detalle">Buscando...</span></div>
+    </div>
+    <div class="historial">
+      <div class="hist-box"><b>${mismos.length}</b><span>Pedidos de este cliente</span></div>
+      <div class="hist-box"><b>$${totalIngresos}</b><span>Ingresos totales</span></div>
+      <div class="hist-box"><b>${ultimaFecha}</b><span>Último pedido</span></div>
+    </div>
+    <div style="font-size:11px;color:#999;margin-top:10px;text-align:center">Historial calculado por IP: ${ip}</div>
+  </div>`;
+  obtenerCiudad(p).then(c=>{ let el=document.getElementById('ciudad-detalle'); if(el) el.innerText=c; });
 }
 function editar(origenNodo,clave){
   let p=todos.find(x=>x._clave===clave && x._origenNodo===origenNodo);
