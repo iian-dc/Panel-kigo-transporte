@@ -20,7 +20,6 @@
 .search{flex:1;min-width:160px;padding:9px 12px;border:1.5px solid #e5e7eb;border-radius:999px;font-size:12px;font-weight:600;outline:none}
 .search:focus{border-color:#FFC100}
 .date-filter{padding:9px 10px;border:1.5px solid #e5e7eb;border-radius:999px;font-size:12px;font-weight:600;outline:none}
-/* NUEVO: PANTALLA DIVIDIDA */
 .layout{display:flex;gap:14px;align-items:flex-start}
 .col-izq{flex:0 0 430px;max-width:430px;width:100%}
 .col-der{flex:1;position:sticky;top:76px}
@@ -36,15 +35,16 @@
 .ip-activa{background:#DCFCE7;color:#166534}
 .ip-bloqueada{background:#FEE2E2;color:#991B1B}
 .ciudad{font-size:11px;font-weight:700;color:#666;margin-top:6px;display:flex;align-items:center;gap:5px}
+.ciudad svg{width:14px;height:14px;stroke:#111;fill:none;stroke-width:2;flex-shrink:0}
 .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
 .btn{padding:8px 14px;border-radius:10px;border:1px solid #eee;font-weight:800;font-size:11px;cursor:pointer;display:flex;align-items:center;gap:5px}
 .btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
 .btn-edit{background:#FFC100;color:#111;border-color:#FFC100}
 .btn-del{background:#fff;color:#ef4444;border-color:#fecaca}
 .btn-confirm-del{background:#ef4444;color:#fff;border-color:#ef4444}
-/* PANEL DERECHO */
 .detalle{background:#fff;border:1px solid #eee;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
-.detalle h3{margin:0 0 4px;font-size:15px;font-weight:900}
+.detalle h3{margin:0 0 4px;font-size:15px;font-weight:900;display:flex;align-items:center;gap:6px}
+.detalle h3 svg{width:18px;height:18px;stroke:#111;fill:none;stroke-width:2}
 .detalle .sub{font-size:12px;color:#666;margin-bottom:10px}
 .mapa{width:100%;height:320px;border:0;border-radius:12px;background:#eee}
 .mapa-vacio{height:320px;border-radius:12px;background:#f8fafc;border:1px dashed #ddd;display:flex;align-items:center;justify-content:center;text-align:center;color:#888;font-size:12px;font-weight:600;padding:20px}
@@ -84,9 +84,7 @@
   </div>
 
   <div class="layout">
-    <!-- IZQUIERDA: LISTADO -->
     <div class="col-izq"><div id="lista"></div></div>
-    <!-- DERECHA: DETALLE + MAPA + HISTORIAL -->
     <div class="col-der"><div id="detalle"></div></div>
   </div>
 </div>
@@ -134,6 +132,9 @@ let porOrigen={};
 let editId=null, deleteId=null, deleteOrigen=null;
 let seleccionadoClave=null;
 let cacheCiudad={};
+
+const ICONO_PIN = '<svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const ICONO_UBICACION = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg>';
 
 function normalizar(p, id, origenNodo){
   if(!p) p={};
@@ -231,37 +232,69 @@ function formatoFechaHora(p){
   let hora = p.hora || d.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
   return {fecha,hora};
 }
-// CIUDAD REAL: primero por IP, si no hay IP real, por coordenadas
+// CORREGIDO: CIUDAD REAL + ESTADO, NO SOLO EL ESTADO
+// Ejemplo: Dolores Hidalgo, Guanajuato / Celaya, Guanajuato / Ciudad de México, Ciudad de México
+function formarCiudadEstado(ciudad, estado){
+  ciudad=(ciudad||'').trim(); estado=(estado||'').trim();
+  if(ciudad && estado){
+    if(ciudad.toLowerCase()===estado.toLowerCase()) return ciudad;
+    return ciudad+', '+estado;
+  }
+  return ciudad || estado || '';
+}
 async function obtenerCiudad(p){
-  if(p.ciudad && p.ciudad!=='') return p.ciudad;
+  if(p.ciudad && p.ciudad!=='' && p.ciudad!=='Guanajuato') return p.ciudad;
+  if(p.ciudadReal && p.ciudadReal!=='') return p.ciudadReal;
   let ip = p.ip||p.IP||'';
-  let cacheKey = ip || (p.origenLat+','+p.origenLng);
+  let cacheKey = ip || (p.origenLat+','+p.origenLng) || p.origen;
   if(cacheCiudad[cacheKey]) return cacheCiudad[cacheKey];
-  // 1. Por IP real
+  // 1. POR IP REAL - da ciudad + estado reales
   if(ip && ip!=='0.0.0.0' && ip!==''){
     try{
-      let r = await fetch('https://ip-api.com/json/'+ip+'?fields=city,regionName,country');
+      let r = await fetch('https://ip-api.com/json/'+ip+'?fields=status,city,regionName,country');
       let j = await r.json();
-      if(j && j.city){ let c = j.city + (j.regionName? ', '+j.regionName : ''); cacheCiudad[cacheKey]=c; return c; }
+      if(j && j.status==='success' && j.city){
+        let c = formarCiudadEstado(j.city, j.regionName);
+        cacheCiudad[cacheKey]=c; return c;
+      }
+    }catch(e){}
+    try{
+      let r2 = await fetch('https://ipapi.co/'+ip+'/json/');
+      let j2 = await r2.json();
+      if(j2 && j2.city){
+        let c = formarCiudadEstado(j2.city, j2.region);
+        cacheCiudad[cacheKey]=c; return c;
+      }
     }catch(e){}
   }
-  // 2. Por ubicación GPS del pedido
-  let lat = p.origenLat||p.lat||'';
-  let lng = p.origenLng||p.lng||'';
+  // 2. POR GPS DEL PEDIDO - lo más exacto, calle por calle
+  let lat = p.origenLat||p.lat||p.latitud||'';
+  let lng = p.origenLng||p.lng||p.longitud||'';
   if(lat && lng){
     try{
-      let r = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+lat+'&lon='+lng+'&zoom=10&addressdetails=1');
+      let r = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+lat+'&lon='+lng+'&zoom=14&addressdetails=1');
       let j = await r.json();
       let a = j.address||{};
-      let c = a.city || a.town || a.village || a.municipality || a.state || '';
+      let ciudad = a.city || a.town || a.village || a.municipality || a.county || '';
+      let estado = a.state || a.region || '';
+      // Caso especial: Dolores Hidalgo a veces viene como "Dolores Hidalgo Cuna de la Independencia Nacional"
+      if(ciudad.toLowerCase().indexOf('dolores')>=0) ciudad='Dolores Hidalgo';
+      let c = formarCiudadEstado(ciudad, estado);
       if(c){ cacheCiudad[cacheKey]=c; return c; }
     }catch(e){}
   }
-  // 3. Por texto de origen
+  // 3. POR TEXTO DE ORIGEN - si el origen ya trae la ciudad
   if(p.origen){
-    let partes = p.origen.split(',');
-    let ultimo = partes[partes.length-1].trim();
-    if(ultimo && ultimo.length<40){ cacheCiudad[cacheKey]=ultimo; return ultimo; }
+    let texto = p.origen.toLowerCase();
+    if(texto.indexOf('dolores hidalgo')>=0){ cacheCiudad[cacheKey]='Dolores Hidalgo, Guanajuato'; return 'Dolores Hidalgo, Guanajuato'; }
+    if(texto.indexOf('ciudad de mexico')>=0 || texto.indexOf('ciudad de méxico')>=0 || texto.indexOf('cdmx')>=0){ cacheCiudad[cacheKey]='Ciudad de México, Ciudad de México'; return 'Ciudad de México, Ciudad de México'; }
+    if(texto.indexOf('celaya')>=0){ cacheCiudad[cacheKey]='Celaya, Guanajuato'; return 'Celaya, Guanajuato'; }
+    if(texto.indexOf('san miguel de allende')>=0){ cacheCiudad[cacheKey]='San Miguel de Allende, Guanajuato'; return 'San Miguel de Allende, Guanajuato'; }
+    if(texto.indexOf('guanajuato')>=0 && texto.indexOf(',')>=0){
+      let partes = p.origen.split(',');
+      let ult = partes[partes.length-1].trim();
+      if(ult){ cacheCiudad[cacheKey]=ult; return ult; }
+    }
   }
   return 'Ubicación no disponible';
 }
@@ -287,14 +320,13 @@ function pintar(){
       <div class="line"><b><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Origen:</b> ${p.origen||'-'}</div>
       <div class="line"><b><svg viewBox="0 0 24 24"><path d="M4 21V4l8 5 8-5v17"/><circle cx="12" cy="14" r="2"/></svg> Destino:</b> ${p.destino||'-'}</div>
       <div class="line"><b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg> IP:</b> ${ip} <span class="ip ${ipStatus==='bloqueada'?'ip-bloqueada':'ip-activa'}">${ipStatus==='bloqueada'?'BLOQUEADA':'ACTIVA'}</span></div>
-      <div class="ciudad">📍 Ciudad: <span id="ciudad-${p._clave}" style="color:#111">Buscando ciudad...</span></div>
+      <div class="ciudad">${ICONO_PIN} Ciudad: <span id="ciudad-${p._clave}" style="color:#111">Buscando ciudad...</span></div>
       <div class="actions" onclick="event.stopPropagation()">
         <button class="btn btn-edit" onclick="editar('${p._origenNodo}','${p._clave}')"><svg viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg> Editar</button>
         <button class="btn btn-del" onclick="eliminar('${p._origenNodo}','${p._clave}')"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg> Eliminar</button>
       </div>
     </div>`;
   }).join('');
-  // Cargar ciudades en segundo plano sin bloquear
   filtrados.forEach(p=>{
     obtenerCiudad(p).then(c=>{
       let el=document.getElementById('ciudad-'+p._clave);
@@ -324,14 +356,13 @@ function pintarDetalle(){
   } else {
     mapaHTML = '<div class="mapa-vacio">Este pedido no tiene ubicación GPS guardada</div>';
   }
-  // HISTORIAL: mismo cliente por misma IP
   let mismos = todos.filter(x=> (x.ip||x.IP||'')===ip && ip!=='0.0.0.0' && ip!=='');
   if(mismos.length===0) mismos=[p];
   let totalIngresos = mismos.reduce((s,x)=> s + (parseInt(x.total||x.valor||0)||0), 0);
   let ultimaFecha = mismos.length? formatoFechaHora(mismos[0]).fecha : '-';
   cont.innerHTML = `
   <div class="detalle">
-    <h3>📍 Ubicación del cliente en tiempo real</h3>
+    <h3>${ICONO_PIN} Ubicación del cliente en tiempo real</h3>
     <div class="sub">${fh.fecha} - ${fh.hora} &nbsp;•&nbsp; ${p.origen||'-'} → ${p.destino||'-'}</div>
     ${mapaHTML}
     <div style="margin-top:12px">
